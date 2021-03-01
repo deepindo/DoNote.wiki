@@ -21,6 +21,7 @@ Objective-C 或者 Swift 的对象都是使用引用计数，而 Javascript 则�
 ### 通过JSContext直接执行JS代码
 简单的函数方法运算,直接使用或者配置objectForKeyedSubscript使用:
 
+
 let jsContext = JSContext()
 let res = jsContext?.evaluateScript("1+3")
 print(res) // Optional(4)
@@ -101,6 +102,7 @@ html文件
 
 
 swift文件:
+
 import UIKit
 import JavaScriptCore
 
@@ -123,7 +125,6 @@ class SwiftJSModel: NSObject,SwiftJSDelegate {
     
     weak var jsContext: JSContext?
 
-    
     func popVC() {
         print("popvc")
     }
