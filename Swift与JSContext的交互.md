@@ -21,7 +21,7 @@ Objective-C 或者 Swift 的对象都是使用引用计数，而 Javascript 则�
 ### 通过JSContext直接执行JS代码
 简单的函数方法运算,直接使用或者配置objectForKeyedSubscript使用:
 
-
+```js
 let jsContext = JSContext()
 let res = jsContext?.evaluateScript("1+3")
 print(res) // Optional(4)
@@ -36,9 +36,10 @@ print(res2) //Optional(30)
 let sumFunc = jsContext?.objectForKeyedSubscript("sum")
 let res3 = sumFunc?.call(withArguments: [10,20])
 print(res3) //Optional(30)
+```
 
 使用jsonlint.js
-
+```js
 func jsFunction(){
    
    let jsvm = JSVirtualMachine()
@@ -56,6 +57,7 @@ func jsFunction(){
    let fn = context?.evaluateScript("jsonlint.parse('{\"a\":123}');")
    print(fn) //格式不对出现undefined
 }
+```
 
 ### 通过JSContext注入模型，然后调用模型的方法
 1). 首先定义一个协议SwiftJavaScriptDelegate 该协议必须遵守JSExport协议 2). 然后定义一个模型 该模型实现SwiftJavaScriptDelegate协议 (这里注意，如果有更改 UI 的需求，那么需要回到主线程。因为调用不在主线程)
@@ -63,8 +65,8 @@ func jsFunction(){
 例子来源 https://juejin.im/post/5a955857f265da4e6f180f8d
 
 html文件
+```html
 <body>
-    
     <br><br><br>
 
 	<div class="btn-block" onclick="WebViewJavascriptBridge.popVC()">
@@ -99,14 +101,15 @@ html文件
     
     </script>
 </body>
-
+```
 
 swift文件:
 
+```swift
 import UIKit
 import JavaScriptCore
 
-@objc protocol SwiftJSDelegate:JSExport{
+@objc protocol SwiftJSDelegate: JSExport{
     
     //js调用app的返回方法
     func popVC()
@@ -121,7 +124,7 @@ import JavaScriptCore
     func callHandler(_ handleFuncName: String)
 }
 
-class SwiftJSModel: NSObject,SwiftJSDelegate {
+class SwiftJSModel: NSObject, SwiftJSDelegate {
     
     weak var jsContext: JSContext?
 
@@ -146,37 +149,38 @@ class SwiftJSModel: NSObject,SwiftJSDelegate {
         
     }
 }
+```
 
-webViewDelegate:
+WebViewDelegate:
 
-    func webViewDidFinishLoad(_ webView: UIWebView) {
-        setContext()
-    }
+```swift
+func webViewDidFinishLoad(_ webView: UIWebView) {
+     setContext()
+}
     
-    func setContext(){
-        
-        if let webView = self.webView {
-                    
-            let context = webView.value(forKeyPath: "documentView.webView.mainFrame.javaScriptContext") as! JSContext
-            
-            let model = SwiftJSModel()
-            //model.controller = self
-            model.jsContext = context
-            
-            // 这一步是将SwiftJavaScriptModel模型注入到JS中，在JS就可以通过WebViewJavascriptBridge调用我们暴露的方法了。
-            context.setObject(model, forKeyedSubscript: "WebViewJavascriptBridge" as NSCopying & NSObjectProtocol)
-            
-            // 注册到网络Html页面 请设置允许Http请求
-            let curUrl = webView.request?.url?.absoluteString  //WebView当前访问页面的链接 可动态注册
-            context.evaluateScript(curUrl)
-            
-            context.exceptionHandler = { (context, exception) in
-                print("exception：", exception as Any)
-            }
-        }
-    }
+func setContext() { 
 
+    if let webView = self.webView {
+      let context = webView.value(forKeyPath: "documentView.webView.mainFrame.javaScriptContext") as! JSContext
+            
+      let model = SwiftJSModel()
+      //model.controller = self
+      model.jsContext = context
+            
+      // 这一步是将SwiftJavaScriptModel模型注入到JS中，在JS就可以通过WebViewJavascriptBridge调用我们暴露的方法了。
+      context.setObject(model, forKeyedSubscript: "WebViewJavascriptBridge" as NSCopying & NSObjectProtocol)
+            
+      // 注册到网络Html页面 请设置允许Http请求
+      let curUrl = webView.request?.url?.absoluteString  //WebView当前访问页面的链接 可动态注册
+      context.evaluateScript(curUrl)
+            
+      context.exceptionHandler = { (context, exception) in
+         print("exception：", exception as Any)
+      }
+   }
+}
 
+```
 
 
 
