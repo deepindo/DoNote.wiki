@@ -73,7 +73,9 @@ key=1&value=2
          progress:nil
           success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
         
-        /// 可以用如下的方式输出请求的信息，都在task中，其中task.originalRequest与currentRequest差不多，不过，会有出现currentRequest的HTTPBody无内容的情况，一般用originalRequest即可
+        /// 可以用如下的方式输出请求的信息，都在task中；
+        /// 其中task.originalRequest与currentRequest在url没有被重定向的情况下就和originalRequest相同，
+        /// 如果被重定向了，那么内容就是不一样的。会有出现currentRequest的HTTPBody无内容的情况，一般用originalRequest即可
         
         NSLog(@"Request Success-->[URL]:%@ [HTTPMethod]:%@ [allHTTPHeaderFields]:%@ [HTTPBody]:%@ [task.response]:%@",
               task.originalRequest.URL,
