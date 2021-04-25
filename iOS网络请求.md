@@ -50,38 +50,45 @@ application/x-www-form-urlencoded
 ## 补充内容
 
 ```Objective-c
-AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
-                 [manager POST:url
-                    parameters:parameters
-                      progress:nil
-                       success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
++ (void)post:(NSString *)urlString
+  parameters:(NSDictionary *)parameters
+     success:(void (^)(id responseObject))success
+     failure:(void (^)(NSString *errorMessage))failure {
+    
+    
+    AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
+    [manager POST:url
+       parameters:parameters
+         progress:nil
+          success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
         
         /// 可以用如下的方式输出请求的信息，都在task中，其中task.originalRequest与currentRequest差不多，不过，会有出现currentRequest的HTTPBody无内容的情况，一般用originalRequest即可
-
+        
         NSLog(@"Request Success-->[URL]:%@ [HTTPMethod]:%@ [allHTTPHeaderFields]:%@ [HTTPBody]:%@ [task.response]:%@",
               task.originalRequest.URL,
               task.originalRequest.HTTPMethod,
               task.originalRequest.allHTTPHeaderFields,
               [[NSString alloc]initWithData:task.originalRequest.HTTPBody encoding:NSUTF8StringEncoding],
               task.response);
-
+        
         /// 此处写成功的回调的处理代码
         ```
         ///
         
         
     } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
-
+        
         NSLog(@"Request Failure-->[URL]:%@ [HTTPMethod]:%@ [allHTTPHeaderFields]:%@ [HTTPBody]:%@ [task.response]:%@",
               task.originalRequest.URL,
               task.originalRequest.HTTPMethod,
               task.originalRequest.allHTTPHeaderFields,
               [[NSString alloc]initWithData:task.originalRequest.HTTPBody encoding:NSUTF8StringEncoding],
               task.response);
-
+        
         NSLog(error.localizedDescription);
- 
+        
         failure(error.localizedDescription);
     }];
+}
 ```
 
