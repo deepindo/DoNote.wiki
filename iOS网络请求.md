@@ -39,8 +39,7 @@ AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 * multipart/form-data
 
 ### 1. application/json
-json格式，如下：
-{"key01":"value01","key02":"value02"}
+参数的格式(json类型)：{"key01":"value01","key02":"value02"}
 
 需要设置：
 ```Objective-c
@@ -49,12 +48,10 @@ AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 ```
 
 ### 2. application/x-www-form-urlencoded
-参数是格式，如下：
-key=1&value=2
+参数的格式：key=1&value=2
 
 ### 3. multipart/form-data
-参数是格式，如下：
-key=1&value=2
+参数的格式：key=1&value=2
 
 ## Additional
 
