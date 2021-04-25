@@ -55,7 +55,9 @@ application/x-www-form-urlencoded
      success:(void (^)(id responseObject))success
      failure:(void (^)(NSString *errorMessage))failure {
     
-    
+    /// 链接处理
+    NSString *url = [NSString stringWithFormat:@"%@%@",baseUrl, urlString];
+
     AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
     [manager POST:url
        parameters:parameters
