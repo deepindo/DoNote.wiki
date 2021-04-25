@@ -31,21 +31,30 @@ AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 
 ## Body
 
-> Body类型，一般是指将参数，放到请求体里面，格式一般是 `json格式` 的keyValue类型的键值对，或者字典类型, 具体以实际情况为准；
+> Body类型，一般是指将参数，放到请求体里面，的keyValue类型的键值对，或者字典类型, 具体以实际情况为准；
+> 对于body类型，需要设置Content-Type的值，一般又分为以下几种类型
 
-如下：
+* application/json
+* application/x-www-form-urlencoded
+* multipart/form-data
+
+### 1. application/json
+json格式，如下：
 {"key01":"value01","key02":"value02"}
 
-当然这里的类型，需要设置：
+需要设置：
 ```Objective-c
 AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
 [manager.requestSerializer setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
 ```
 
-此处当然，不只这一样一种Content-Type，还有如：
-application/x-www-form-urlencoded
+### 2. application/x-www-form-urlencoded
+参数是格式，如下：
+key=1&value=2
 
-
+### 3. multipart/form-data
+参数是格式，如下：
+key=1&value=2
 
 ## Additional
 
