@@ -47,7 +47,7 @@ application/x-www-form-urlencoded
 
 
 
-## 补充内容
+## Additional
 
 ```Objective-c
 + (void)post:(NSString *)urlString
