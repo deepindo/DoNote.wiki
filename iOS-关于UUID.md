@@ -14,7 +14,7 @@ UUID的唯一缺陷在于生成的结果串会比较长。
 关于UUID这个标准使用最普遍的是微软的GUID(Globals Unique Identifiers)。在ColdFusion中可以用CreateUUID()函数很简单地生成UUID，其格式为：xxxxxxxx-xxxx- xxxx-xxxxxxxxxxxxxxxx(8-4-4-16)，其中每个 x 是 0-9 或 a-f 范围内的一个十六进制的数字。
 而标准的UUID格式为：xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (8-4-4-4-12)，可以从cflib 下载CreateGUID() UDF进行转换。
 
-`Objective-C
+```Objective-C
 - (NSString*)uuid {
     CFUUIDRef puuid = CFUUIDCreate( nil ); 
     CFStringRef uuidString = CFUUIDCreateString( nil, puuid ); 
@@ -22,7 +22,7 @@ UUID的唯一缺陷在于生成的结果串会比较长。
     CFRelease(puuid);  
     CFRelease(uuidString); return [result autorelease];  
 }
-`
+```
 
 该方法每次都会获取一个唯一的标识字符串，开发者可以在应用第一次启动时候调用一次，然后将该串存储起来，以便以后替代UDID来使用。
 问题是如果用户删除该应用再次安装时，又会生成新的字符串，所以不能保证唯一识别该设备。
