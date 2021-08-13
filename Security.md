@@ -1,6 +1,8 @@
 > **前言**：iOS的安全有很多种，其中涉及到网络安全，主要能实现数据的保密性、完整性及身份验证等，这里就牵涉到了以下一些关键词:
 `加密解密`、`数字签名和证书`、`Token&SessionID`、`Https`等；
 
+![](https://github.com/deepindo/DoNote/blob/main/classTree.png)
+
 ## 加密&解密
 加密与解决了解iOS加密算法之前，可以先了解一下[加密算法](https://github.com/deepindo/DoNote/wiki/Encryption-Algorithm);
 
