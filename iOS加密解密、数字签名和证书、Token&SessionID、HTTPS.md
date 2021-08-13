@@ -1,8 +1,6 @@
 > **前言**：iOS的安全有很多种，其中涉及到网络安全，主要能实现数据的保密性、完整性及身份验证等，这里就牵涉到了以下一些关键词:
 `加密解密`、`数字签名和证书`、`Token&SessionID`、`Https`等；
 
-![](https://github.com/deepindo/DoNote/blob/main/classTree.png)
-
 ## 加密&解密
 加密与解决了解iOS加密算法之前，可以先了解一下[加密算法](https://github.com/deepindo/DoNote/wiki/Encryption-Algorithm);
 
@@ -57,7 +55,7 @@
 
 ### 数字签名
 证明消息是某个特定的人，而不是随随便便一个人发送的（有效性）；除此之外，数字签名还能证明消息没有被篡改（完整性）。简单来说，数字签名就是非对称加密的逆应用，用私钥加密消息，用公钥解密消息。
-
+![](https://github.com/deepindo/DoNote/blob/main/signatureProcess.png)
 > 数字签名在发送方：
 1. 对消息进行哈希计算，得到哈希值
 1. 利用私钥对哈希值进行加密，生成签名
@@ -100,6 +98,7 @@ CA是第三方机构，CA公钥是公开的，通过其他可信的方式提前�
 在SSL 3之后SSL重命名为TLS，是更为安全的升级版 SSL。
 
 SSL/TLS协议基本过程包含四次握手，所以常说的HTTPS的七次握手就是TCP的三次加SSL/TLS的四次。
+![](https://github.com/deepindo/DoNote/blob/main/ssl.webp)
 
 (1) 客户端发出请求（ClientHello）
 首先，客户端（通常是浏览器）先向服务器发出加密通信的请求，这被叫做ClientHello请求。在这一步，客户端主要向服务器提供以下信息。
@@ -117,6 +116,7 @@ SSL/TLS协议基本过程包含四次握手，所以常说的HTTPS的七次握�
 
 (3) 客户端回应
 客户端收到服务器回应以后，首先验证服务器证书。如果证书不是可信机构颁布、或者证书中的域名与实际域名不一致、或者证书已经过期，就会向访问者显示一个警告，由其选择是否还要继续通信。如下图
+![](https://github.com/deepindo/DoNote/blob/main/certificateInvalid.png)
 
 如果证书没有问题，客户端就会从证书中取出服务器的公钥。然后，向服务器发送下面三项信息。
 * 一个随机数。该随机数用服务器公钥加密，防止被窃听。
