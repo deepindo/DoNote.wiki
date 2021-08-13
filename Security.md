@@ -28,10 +28,12 @@
 下表中补充了常用但严格意义上不算算法的其他编码方式：
 | 分类 | 名称 |
 | :--- | :--- | 
-| 哈希算法     | SHA-1 <br/> SHA-224 <br/> SHA-256 <br/> SHA-384 <br/> SHA-512 <br/> |
+| 哈希算法     | SHA-1 <br/> SHA-2 <br/> SHA-224 <br/> SHA-256 <br/> SHA-384 <br/> SHA-512 <br/> HMAC <br/> |
 | 对称加密算法  | DES <br/> 3DES <br/> AES <br/> TripleDES <br/> TDEA <br/> Blowfish <br/> RC2 <br/> RC4 <br/> RC5 <br/>  IDEA <br/> |
 | 非对称加密算法 | RSA <br/> Elgamal <br/> 背包算法 <br/> Rabin <br/> D-H <br/> ECC（椭圆曲线加密算法） <br/> |
-| 其他编码      | base64 <br/> md5 <br/> |
+| 其他编码      | md5 <br/> base64 <br/> 加盐 |
+
+> Base64是一种将二进制流表示为 64 个字符的编码方式。Base64并不是一种加密方式，明文使用Base64编码后的字符串通过索引表可以直接还原为明文。因此，Base64只能算是一个编码算法，对数据内容进行编码来适合传输。
 
 ### iOS中的使用
 对于安全性要求高的项目中，加密是必不可少的一项技术。以下是app中常用的加密及编码方式:
@@ -41,7 +43,7 @@
    - [x] 3DES
    - [x] AES
 - 哈希算法:
-   - [x] SHA-1
+   - [x] SHA-2
 - 非对称加密:
    - [x] RSA
 - 其他编码方式:
