@@ -1,27 +1,27 @@
 
-一、对称加密
+## 一、对称加密
 DES, 3DES, AES
 
-二、散列算法
-MD5, SHA1
-
-三、非对称加密
+## 二、非对称加密
 RSA
 
-加盐
+## 三、不可逆加密
 
-四、其他
+## 四、其他
+加盐
+散列算法MD5, SHA1
 base64加密
 凯撒加密
 
 
-Token
-SessionID
+## Token
+## SessionID
 
-五、签名 = MD5(token+其他约定变量)
-验签
+##五、签名&验签
 
-六、HTTPS
+签名 = MD5(token+其他约定变量)
+
+##六、HTTPS
 
 
 
