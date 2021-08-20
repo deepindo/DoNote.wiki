@@ -6,7 +6,7 @@
 UIView持有CALayer，CALayer代理为uiview ，
 
 1. CALayer通过代理找到UIView，
-1. UIView结合core graphics绘制，
+1. UIView结合Core Graphics绘制，
 1. 绘制完后通过CALayer展示（直接contents 或者通过cabackingstores），
 1. 之后CALayer通过opengl es/metal进行渲染合成，合成后放进帧缓冲区，
 1. 等待屏幕的垂直信号、水平信号
