@@ -28,40 +28,58 @@ block的使用
     
     BlockResearch *br = [[BlockResearch alloc]init];
     
-    // MARK: - 无返回值，无参（参数没有写void），会有警告信息
-    br.show();
+    // MARK: - 1. 无返回值，无参（参数没有写void），会有警告信息
+    /// 回调执行
+    br.show(); 
+
+    /// 调用
     br.show = ^{
         NSLog(@"show");
     };
     
-    // MARK: - 无返回值，无参（参数没有写void），会有警告信息
+    // MARK: - 2. 无返回值，无参（参数没有写void），会有警告信息
+    /// 回调执行
     br.animation();
+
+    /// 调用
     br.animation = ^{
         NSLog(@"hide");
     };
     
-    // MARK: - 无返回值，有一个参数
+    // MARK: - 3. 无返回值，有一个参数
+    /// 回调执行
     br.completion(YES);
+
+    /// 调用
     br.completion = ^(BOOL finished) {
         NSString *result = finished == YES ? @"is finished" : @"not finished";
         NSLog(@"animation %@", result);
     };
     
-    // MARK: - 使用typedef别名定义的block，无返回值， 有一个参数;
+    // MARK: - 4. 使用typedef别名定义的block，无返回值， 有一个参数;
+    /// 回调执行
     br.success([NSData data]);
+
+    /// 调用
     br.success = ^(NSData *response) {
         NSLog(@"the response data is: %@",response);
     };
     
-    // MARK: - 使用typedef别名定义的block，无返回值， 有两个参数;
+    // MARK: - 5. 使用typedef别名定义的block，无返回值， 有两个参数;
+    /// 回调执行
     br.failure(@"bad gateway", 400);
+
+    /// 调用
     br.failure = ^(NSString *message, int code) {
         NSString *result = code == 200 ? @"success" : @"failure";
         NSLog(@"the %@ request code is: %@", result, message);
     };
     
-    // MARK: - 有返回值，有两个参数
+    // MARK: - 6. 有返回值，有两个参数
+    /// 回调执行
     br.addition(1, 2);
+
+    /// 调用
     br.addition = ^BOOL(int a, int b) {
         NSLog(@"addition result is %d", a+b);
         return YES;
