@@ -2,13 +2,12 @@
 
 > block是带有自动变量的匿名函数。**匿名函数**: 没有函数名的函数，一对{}包裹的内容是匿名函数的作用域。**自动变量**：栈上声明的一个变量不是静态变量和全局变量，是不可以在这个栈内声明的匿名函数中使用的，但在Block中却可以。虽然使用block不用声明类，但是block提供了类似Objective-C的类一样可以通过成员变量来保存作用域外变量值的方法，那些在block的一对{}里使用到但却是在{}作用域以外声明的变量，就是block捕获的自动变量。
 
-### 1. block分类
 根据作用域不同，block分为如下三类:
   - _NSConcreteGlobalBlock - 全局的静态block,不会访问任何外部变量
   - _NSConcreteStackBlock - 保存在栈中的block，当函数返回时会被销毁
   - _NSConcreteMallocBlock - 保存在堆中的block, 当引用计数为0时会被销毁
 
-！！！默认block是`_NSConcreteStackBlock`类型，为何要用copy修饰block呢？这样可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，同时也可以实现{ }结束时，不会被销毁的目的。
+！！！默认block是`_NSConcreteStackBlock`类型，**为何要用`copy`修饰block**呢？这样可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，同时也可以实现{ }结束时，不会被销毁的目的。
 
 
 ## 二、Block的使用
@@ -148,7 +147,7 @@ typedef void(^Failure)(NSString *message, int code);
 ### 捕获外部变量
 
 block表达式可以捕获外部自动变量的值，这个是值是瞬间值，所以那怕声明block之后，在block外修改自动变量的值，也不会对block内部捕获的自动变量值产生影响。
-```oc
+```Objective-C
 - (void)testCaptureVariable {
     int a = 10;
     void(^block)(void) = ^{
@@ -166,7 +165,7 @@ a = 20
 ```
 
 若是我们变量声明前面加上_ _block修饰，
-```
+```Objective-C
 - (void)testCaptureVariable {
     __block int a = 10;
     void(^block)(void) = ^{
@@ -199,7 +198,7 @@ a = 20
 ### block的循环引用
 
 如下样例，定义了一个cycleRetainBlock, 然后执行表达式
-```OC
+```Objective-C
 @property (nonatomic, copy) void(^cycleRetainBlock)(void);
 
 self.cycleRetainBlock = ^{
@@ -215,10 +214,29 @@ self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRe
 
 解决方法: 
 
-方法一： 对Block内要使用的对象A使用_*_weak*进行修饰，Block对对象A弱引用打破循环。
-Block的循环引用原理和解决方法大家都比较熟悉，此处将结合上文的介绍，介绍一种不常用的解决Block循环引用的方法和一种借助Block参数解决该问题的方法。
+* 1. 使用__weak typeof(self)
+```Objective-C
+- (void)testCycleRetainOfBlock {
+    
+    __weak typeof(self) weakSelf = self;
+    self.cycleRetainBlock = ^{
+        NSLog(@"self %@",weakSelf);
+    };
+    self.cycleRetainBlock();
+}
+```
 
-
+* 2. Reactive Cocoa中的`@weakify`和`@strongify`
+```Objective-C
+- (void)testCycleRetainOfBlock {
+    @weakify(self);
+    self.cycleRetainBlock = ^{
+        @strongify(self)
+        NSLog(@"self %@",self);
+    };
+    self.cycleRetainBlock();
+}
+```
 
 ## 四、block的探索
 
