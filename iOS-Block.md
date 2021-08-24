@@ -1,6 +1,10 @@
 ## 一、Block概述
 
-> block是带有自动变量的匿名函数。**匿名函数**: 没有函数名的函数，一对{}包裹的内容是匿名函数的作用域。**自动变量**：栈上声明的一个变量不是静态变量和全局变量，是不可以在这个栈内声明的匿名函数中使用的，但在Block中却可以。虽然使用block不用声明类，但是block提供了类似Objective-C的类一样可以通过成员变量来保存作用域外变量值的方法，那些在block的一对{}里使用到但却是在{}作用域以外声明的变量，就是block捕获的自动变量。
+> block是带有自动变量的匿名函数。
+
+**匿名函数**: 没有函数名的函数，一对{}包裹的内容是匿名函数的作用域。
+
+**自动变量**: 栈上声明的一个变量不是静态变量和全局变量，是不可以在这个栈内声明的匿名函数中使用的，但在Block中却可以。虽然使用block不用声明类，但是block提供了类似Objective-C的类一样可以通过成员变量来保存作用域外变量值的方法，那些在block的一对{}里使用到但却是在{}作用域以外声明的变量，就是block捕获的自动变量。
 
 根据作用域不同，block分为如下三类:
   - _NSConcreteGlobalBlock - 全局的静态block,不会访问任何外部变量(ARC&MRC)
@@ -305,7 +309,7 @@ self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRe
 
 以上就可以验证开头的QA问答了！！！
 
-对于要验证MRC的，可以`在工程Build Phases的Compile Sources中,将需要切换为MRC的类文件后加上-fno-objc-arc即可`
+对于要验证MRC的，可以: 在工程-->Build Phases-->Compile Sources中,将需要切换为MRC的类文件后加上`-fno-objc-arc`即可
 把上面的样例代码再执行一遍，得到结果如下:
 ```
 1. block01-<__NSGlobalBlock__: 0x10bcbbb98>
@@ -568,9 +572,6 @@ int main(int argc, char * argv[]) {
 [iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b)
 <br/>
 [Block为什么使用copy修饰](https://www.jianshu.com/p/64125b5617a4)
-
-<br/>
-[小码哥iOS学习笔记第八天: block的底层结构](https://juejin.cn/post/6844903792119382023)
 <br/>
 [iOS探索 全方位解读Block](https://juejin.cn/post/6844904181778612231)
 <br/>
