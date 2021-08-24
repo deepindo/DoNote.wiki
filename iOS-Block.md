@@ -12,6 +12,43 @@
 
 #### 捕获外部变量
 
+block表达式可以捕获外部自动变量的值，这个是值是瞬间值，所以那怕声明block之后，在block外修改自动变量的值，也不会对block内部捕获的自动变量值产生影响。
+```oc
+- (void)testCaptureVariable {
+    int a = 10;
+    void(^block)(void) = ^{
+        NSLog(@"within block, a = %d", a);
+    };
+    a = 20;
+    block();
+    NSLog(@"a = %d", a);
+}
+```
+输出结果如下:
+```
+within block, a = 10
+a = 20
+```
+
+若是我们变量声明前面加上_ _block修饰，
+```
+- (void)testCaptureVariable {
+    __block int a = 10;
+    void(^block)(void) = ^{
+        NSLog(@"within block, a = %d", a);
+    };
+    a = 20;
+    block();
+    NSLog(@"a = %d", a);
+}
+```
+
+输出结果如下:
+```
+within block, a = 20
+a = 20
+```
+
 #### block变量复制
 
 对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
@@ -22,7 +59,7 @@
 
 ![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
 
-以上的会在后续论证
+以上的结论会在block探索章节得到验证
 
 #### block的循环引用
 
@@ -167,7 +204,7 @@ typedef void(^Failure)(NSString *message, int code);
 
 ## 三、block的探索
 
-创建一个demo， oc或者c的皆可。这里以oc创建的demo为例;
+创建一个demo来了解block的内部结构， oc或者c的皆可。这里以oc创建的demo为例;
 
 ### 1. 普通block
 
