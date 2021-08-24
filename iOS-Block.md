@@ -10,65 +10,6 @@
 
 ！！！默认block是`_NSConcreteStackBlock`类型，为何要用copy修饰block呢？这样可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，同时也可以实现{ }结束时，不会被销毁的目的。
 
-#### 捕获外部变量
-
-block表达式可以捕获外部自动变量的值，这个是值是瞬间值，所以那怕声明block之后，在block外修改自动变量的值，也不会对block内部捕获的自动变量值产生影响。
-```oc
-- (void)testCaptureVariable {
-    int a = 10;
-    void(^block)(void) = ^{
-        NSLog(@"within block, a = %d", a);
-    };
-    a = 20;
-    block();
-    NSLog(@"a = %d", a);
-}
-```
-输出结果如下:
-```
-within block, a = 10
-a = 20
-```
-
-若是我们变量声明前面加上_ _block修饰，
-```
-- (void)testCaptureVariable {
-    __block int a = 10;
-    void(^block)(void) = ^{
-        NSLog(@"within block, a = %d", a);
-    };
-    a = 20;
-    block();
-    NSLog(@"a = %d", a);
-}
-```
-
-输出结果如下:
-```
-within block, a = 20
-a = 20
-```
-
-#### block变量复制
-
-对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
-
-![](https://github.com/deepindo/DoNote/blob/main/block-capture-1.jpg)
-
-对于用 _ _block 修饰的外部变量引用，block 是复制其引用地址来实现访问的，如下图所示
-
-![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
-
-以上的结论会在block探索章节得到验证
-
-#### block的循环引用
-
-Block的循环引用原理和解决方法大家都比较熟悉，此处将结合上文的介绍，介绍一种不常用的解决Block循环引用的方法和一种借助Block参数解决该问题的方法。
-Block循环引用原因：一个对象A有Block类型的属性，从而持有这个Block，如果Block的代码块中使用到这个对象A，或者仅仅是用用到A对象的属性，会使Block也持有A对象，导致两者互相持有，不能在作用域结束后正常释放。
-解决原理：对象A照常持有Block，但Block不能强引用持有对象A以打破循环。
-解决方法：
-方法一： 对Block内要使用的对象A使用_*_weak*进行修饰，Block对对象A弱引用打破循环。
-
 
 ## 二、Block的使用
 
@@ -202,7 +143,84 @@ typedef void(^Failure)(NSString *message, int code);
     }];
 ```
 
-## 三、block的探索
+## 三、block的特性
+
+### 捕获外部变量
+
+block表达式可以捕获外部自动变量的值，这个是值是瞬间值，所以那怕声明block之后，在block外修改自动变量的值，也不会对block内部捕获的自动变量值产生影响。
+```oc
+- (void)testCaptureVariable {
+    int a = 10;
+    void(^block)(void) = ^{
+        NSLog(@"within block, a = %d", a);
+    };
+    a = 20;
+    block();
+    NSLog(@"a = %d", a);
+}
+```
+输出结果如下:
+```
+within block, a = 10
+a = 20
+```
+
+若是我们变量声明前面加上_ _block修饰，
+```
+- (void)testCaptureVariable {
+    __block int a = 10;
+    void(^block)(void) = ^{
+        NSLog(@"within block, a = %d", a);
+    };
+    a = 20;
+    block();
+    NSLog(@"a = %d", a);
+}
+```
+
+输出结果如下:
+```
+within block, a = 20
+a = 20
+```
+
+### block变量复制
+
+对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
+
+![](https://github.com/deepindo/DoNote/blob/main/block-capture-1.jpg)
+
+对于用 _ _block 修饰的外部变量引用，block 是复制其引用地址来实现访问的，如下图所示
+
+![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
+
+以上的结论会在block探索章节得到验证
+
+### block的循环引用
+
+如下样例，定义了一个cycleRetainBlock, 然后执行表达式
+```OC
+@property (nonatomic, copy) void(^cycleRetainBlock)(void);
+
+self.cycleRetainBlock = ^{
+   NSLog(@"self %@",self);
+};
+```
+
+会显示警告信息:`Capturing 'self' strongly in this block is likely to lead to a retain cycle`, 这就是block的循环引用。
+
+self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRetainBlock代码块中打印self的信息，就会使cycleRetainBlock---->持有self, 这就导致了两个相互持有，不能在作用域结束后正常释放。
+
+解决原理：打码两个的相互持有，self对cycleRetainBlock的持有不好打破，因为得使用这个block， 那么选择在block内打破持有。
+
+解决方法: 
+
+方法一： 对Block内要使用的对象A使用_*_weak*进行修饰，Block对对象A弱引用打破循环。
+Block的循环引用原理和解决方法大家都比较熟悉，此处将结合上文的介绍，介绍一种不常用的解决Block循环引用的方法和一种借助Block参数解决该问题的方法。
+
+
+
+## 四、block的探索
 
 创建一个demo来了解block的内部结构， oc或者c的皆可。这里以oc创建的demo为例;
 
@@ -355,11 +373,11 @@ int main(int argc, char * argv[]) {
 ### 3. 使用外部变量的block
 
 
-## 四、block拓展
+## 五、block拓展
 
 [iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b) - 涉及模仿swift高级函数
 
-## 五、block参考资料
+## 六、block参考资料
 [iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b)
 <br/>
 [iOS Block用法和实现原理](https://blog.csdn.net/jeffasd/article/details/83212825)
