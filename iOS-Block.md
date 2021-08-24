@@ -546,6 +546,15 @@ int main(int argc, char * argv[]) {
 }
 ```
 
+从代码中我们可以看到：
+
+1. 源码中增加一个名为 __Block_byref_i_0 的结构体，用来保存我们要 capture 并且修改的变量 i。
+1. __main_block_impl_0 中引用的是 __Block_byref_i_0 的结构体指针，这样就可以达到修改外部变量的作用。
+1. __Block_byref_i_0 结构体中带有 isa，说明它也是一个对象。
+1. 我们需要负责 __Block_byref_i_0 结构体相关的内存管理，所以 __main_block_desc_0 中增加了 copy 和 dispose 函数指针，对于在调用前后修改相应变量的引用计数。
+
+以上也验证了前面的结论: `对于用 _ _block 修饰的外部变量引用，block 是复制其引用地址来实现访问的`
+
 ## 五、block拓展
 
 [iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b) - 涉及模仿swift高级函数
