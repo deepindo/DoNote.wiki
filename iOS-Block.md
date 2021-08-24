@@ -209,7 +209,7 @@ self.cycleRetainBlock = ^{
 
 self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRetainBlock代码块中打印self的信息，就会使cycleRetainBlock---->持有self, 这就导致了两个相互持有，不能在作用域结束后正常释放。
 
-解决原理：打码两个的相互持有，self对cycleRetainBlock的持有不好打破，因为得使用这个block， 那么选择在block内打破持有。
+解决原理：打破两个的相互持有，self对cycleRetainBlock的持有不好打破，因为得使用这个block， 那么选择在block内打破持有。
 
 解决方法: 
 
@@ -240,6 +240,7 @@ self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRe
 ## 四、block的探索
 
 创建一个demo来了解block的内部结构， oc或者c的皆可。这里以oc创建的demo为例;
+> 若是使用c的demo，使用LLVM编译器的clang命令可将含有block的Objective-C代码转换成C++的源代码, 命令`clang -rewrite-objc 源码文件名`
 
 ### 1. 普通block
 
@@ -268,9 +269,10 @@ int main(int argc, char * argv[]) {
 ```C
 struct __main_block_impl_0 {
   struct __block_impl impl;
-  struct __main_block_desc_0* Desc;
+  struct __main_block_desc_0* Desc; // 描述block大小、版本等信息
+  //构造函数函数
   __main_block_impl_0(void *fp, struct __main_block_desc_0 *desc, int flags=0) {
-    impl.isa = &_NSConcreteStackBlock;
+    impl.isa = &_NSConcreteStackBlock; /// isa指向栈
     impl.Flags = flags;
     impl.FuncPtr = fp;
     Desc = desc;
@@ -327,13 +329,12 @@ void(*testBlock)(void) = ((void (*)())&__main_block_impl_0((void *)__main_block_
 
 ### 2. 使用外部变量的block
 
-
+接下来，我们在上一节block基础上做一些调整，增加一个外部变量`a`
 ```C
 int main(int argc, char * argv[]) {
     NSString * appDelegateClassName;
     @autoreleasepool {
-        // Setup code that might create autoreleased objects goes here.
-        
+
         int a = 1;
         void(^testBlock)(void) = ^() {
             NSLog(@"test a: %d",a);
@@ -346,6 +347,7 @@ int main(int argc, char * argv[]) {
 }
 ```
 
+再重复操作一遍上面的步骤, 最后得到的`main.cpp`文件，同样的查看方式，发现`__main_block_impl_0`有了变化
 ```C
 struct __main_block_impl_0 {
   struct __block_impl impl;
@@ -359,7 +361,9 @@ struct __main_block_impl_0 {
   }
 };
 ```
+在`__main_block_impl_0`中多了`int a;`这证明了前面的结论:`对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的`， 同时也可以证明捕获自动变量如何实现的，因为瞬间将变量捕获，所以不受外部修改的影响。
 
+其他源码中，也可以看到该变量`a`的存在
 ```C
 static void __main_block_func_0(struct __main_block_impl_0 *__cself) {
   int a = __cself->a; // bound by copy
@@ -386,8 +390,31 @@ int main(int argc, char * argv[]) {
 }
 ```
 
+### 3. 使用_ _block变量的block
+这一步，我们以在block中修改外部变量的值为例，来说明 
 
-### 3. 使用外部变量的block
+```C
+int main(int argc, char * argv[]) {
+    NSString * appDelegateClassName;
+    @autoreleasepool {
+        
+        __block int a = 1;
+        void(^testBlock)(void) = ^() {
+            a = 10;
+            NSLog(@"test a: %d",a);
+        };
+        testBlock();
+        
+        appDelegateClassName = NSStringFromClass([AppDelegate class]);
+    }
+    return UIApplicationMain(argc, argv, nil, appDelegateClassName);
+}
+```
+
+输入结果`test a: 10`, 说明外部变量已经被修改;
+
+再重复执行前面的步骤，获得新的
+
 
 
 ## 五、block拓展
