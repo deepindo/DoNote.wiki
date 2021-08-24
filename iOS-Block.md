@@ -3,13 +3,17 @@
 > block是带有自动变量的匿名函数。**匿名函数**: 没有函数名的函数，一对{}包裹的内容是匿名函数的作用域。**自动变量**：栈上声明的一个变量不是静态变量和全局变量，是不可以在这个栈内声明的匿名函数中使用的，但在Block中却可以。虽然使用block不用声明类，但是block提供了类似Objective-C的类一样可以通过成员变量来保存作用域外变量值的方法，那些在block的一对{}里使用到但却是在{}作用域以外声明的变量，就是block捕获的自动变量。
 
 根据作用域不同，block分为如下三类:
-  - _NSConcreteGlobalBlock - 全局的静态block,不会访问任何外部变量
-  - _NSConcreteStackBlock - 保存在栈中的block，当函数返回时会被销毁
-  - _NSConcreteMallocBlock - 保存在堆中的block, 当引用计数为0时会被销毁
+  - _NSConcreteGlobalBlock - 全局的静态block,不会访问任何外部变量(ARC&MRC)
+  - _NSConcreteStackBlock - 保存在栈中的block，当函数返回时会被销毁(MRC)
+  - _NSConcreteMallocBlock - 保存在堆中的block, 当引用计数为0时会被销毁(ARC&MRC)
 
 Q: **为何要用`copy`修饰block**呢？严格来说这个问题在ARC环境下是有问题的或者说过时的。
+
 A1: 其实这个表述方式指的是MRC环境下，block中使用了外部变量，默认是_NSConcreteStackBlock，存放在栈区，栈区的特点就是创建的对象随时可能被销毁,一旦被销毁后续再次调用空对象就可能会造成程序崩溃; 这个时候使用copy修饰，这可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，就可以避免block对象随时被销毁了。
+
 A2: 实际上在ARC下，通常只会看到_NSConcreteGlobalBlock与_NSConcreteMallocBlock, 因为系统会默认对使用外部变量的block进行copy操作，无论是用copy修饰还是strong修饰，最终都是先看是否引用了外部变量，之后不论是copy还是strong都执行了copy操作，新的类型是根据是否引用外部变量来决定的。
+
+！！！当然使用copy修饰，更加符合代码统一风格。
 
 
 ## 二、Block的使用
