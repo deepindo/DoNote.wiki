@@ -260,10 +260,10 @@ int main(int argc, char * argv[]) {
 }
 ```
 
-1.2. 在命令行cd到main.m所在的目录
-1.3. 使用clang工具，在命令行中执行其命令：`xcrun -sdk iphoneos clang -arch arm64 -rewrite-objc main.m`
-1.4. 使用命令`ls`，在当前目录中可以查看到多了一个文件：`main.cpp`
-1.5. 执行命令`open main.cpp`，就可以打开该文件
+1.2. 在命令行cd到main.m所在的目录<br/>
+1.3. 使用clang工具，在命令行中执行其命令：`xcrun -sdk iphoneos clang -arch arm64 -rewrite-objc main.m`<br/>
+1.4. 使用命令`ls`，在当前目录中可以查看到多了一个文件：`main.cpp`<br/>
+1.5. 执行命令`open main.cpp`，就可以打开该文件<br/>
 1.6. 该文件中内容很多，可以从上往下过一遍，也可以通过关键字"StackBlock"搜索，快速定位到`__main_block_impl_0 `就是对应block的结构体代码了，如下:
 ```C
 struct __main_block_impl_0 {
