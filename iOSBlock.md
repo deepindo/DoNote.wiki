@@ -1,3 +1,12 @@
+## block总述
+
+
+
+- **_NSConcreteStackBlock** - 栈中
+- **_NSConcreteGlobalBlock** - 数据区域中
+- **_NSConcreteMallocBlock** - 堆中
+
+
 
 ## block的使用
 
@@ -116,12 +125,178 @@ block当参数
         NSLog(@"failure %@-%d",message, code);
     }];
 ```
+## 常见问题
+
+### block的循环引用
+
+### block的捕获
+
+### 变量复制
+
+对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
+
+![](https://github.com/deepindo/DoNote/blob/main/block-capture-1.jpg)
+
+对于用 __block 修饰的外部变量引用，block 是复制其引用地址来实现访问的，如下图所示
+
+![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
 
 ## block的探索
 
-- **_NSConcreteStackBlock** - 栈中
-- **_NSConcreteGlobalBlock** - 数据区域中
-- **_NSConcreteMallocBlock** - 堆中
+创建一个demo， oc或者c的皆可。这里以oc创建的demo为例;
+
+### 1. 普通block
+
+1. 在main.m文件的main函数中，编写一个block如下:
+```C
+int main(int argc, char * argv[]) {
+    NSString * appDelegateClassName;
+    @autoreleasepool {
+
+        void(^testBlock)(void) = ^() {
+            NSLog(@"test");
+        };
+        testBlock();
+        
+        appDelegateClassName = NSStringFromClass([AppDelegate class]);
+    }
+    return UIApplicationMain(argc, argv, nil, appDelegateClassName);
+}
+```
+
+2. 在命令行cd到main.m所在的目录
+3. 使用clang工具，在命令行中执行其命令：`xcrun -sdk iphoneos clang -arch arm64 -rewrite-objc main.m`
+4. 使用命令`ls`，在当前目录中可以查看到多了一个文件：`main.cpp`
+5. 执行命令`open main.cpp`，就可以打开该文件
+6. 该文件中内容很多，可以从上往下过一遍，也可以通过关键字"StackBlock"搜索，快速定位到`__main_block_impl_0 `就是对应block的结构体代码了，如下:
+```C
+struct __main_block_impl_0 {
+  struct __block_impl impl;
+  struct __main_block_desc_0* Desc;
+  __main_block_impl_0(void *fp, struct __main_block_desc_0 *desc, int flags=0) {
+    impl.isa = &_NSConcreteStackBlock;
+    impl.Flags = flags;
+    impl.FuncPtr = fp;
+    Desc = desc;
+  }
+};
+```
+
+我们可以看到__main_block_impl_0结构体，包含了另外两个结构体，`__block_impl`与`__main_block_desc_0`
+
+__block_impl结构体如下:
+```C
+struct __block_impl {
+  void *isa;
+  int Flags;
+  int Reserved;
+  void *FuncPtr;
+};
+```
+
+__main_block_desc_0结构体如下:
+
+```C
+static struct __main_block_desc_0 {
+  size_t reserved;
+  size_t Block_size;
+} __main_block_desc_0_DATA = { 0, sizeof(struct __main_block_impl_0)};
+```
+
+还可以看到其他源码
+```C
+static void __main_block_func_0(struct __main_block_impl_0 *__cself) {
+   NSLog((NSString *)&__NSConstantStringImpl__var_folders_zz_jksy2fhn6kv3_yf8_wfwjhqh0000gq_T_main_9d24b6_mi_0);
+}
+
+int main(int argc, char * argv[]) {
+    NSString * appDelegateClassName;
+    /* @autoreleasepool */ { __AtAutoreleasePool __autoreleasepool; 
+
+        void(*testBlock)(void) = ((void (*)())&__main_block_impl_0((void *)__main_block_func_0, &__main_block_desc_0_DATA));
+        ((void (*)(__block_impl *))((__block_impl *)testBlock)->FuncPtr)((__block_impl *)testBlock);
+
+        appDelegateClassName = NSStringFromClass(((Class (*)(id, SEL))(void *)objc_msgSend)((id)objc_getClass("AppDelegate"), sel_registerName("class")));
+    }
+    return UIApplicationMain(argc, argv, __null, appDelegateClassName);
+}
+```
+
+其中，涉及我们写的block被转成了如下
+```C
+void(*testBlock)(void) = ((void (*)())&__main_block_impl_0((void *)__main_block_func_0, &__main_block_desc_0_DATA));
+        ((void (*)(__block_impl *))((__block_impl *)testBlock)->FuncPtr)((__block_impl *)testBlock);
+
+```
+
+### 2. 使用外部变量的block
+
+
+```C
+int main(int argc, char * argv[]) {
+    NSString * appDelegateClassName;
+    @autoreleasepool {
+        // Setup code that might create autoreleased objects goes here.
+        
+        int a = 1;
+        void(^testBlock)(void) = ^() {
+            NSLog(@"test a: %d",a);
+        };
+        testBlock();
+        
+        appDelegateClassName = NSStringFromClass([AppDelegate class]);
+    }
+    return UIApplicationMain(argc, argv, nil, appDelegateClassName);
+}
+```
+
+```C
+struct __main_block_impl_0 {
+  struct __block_impl impl;
+  struct __main_block_desc_0* Desc;
+  int a;
+  __main_block_impl_0(void *fp, struct __main_block_desc_0 *desc, int _a, int flags=0) : a(_a) {
+    impl.isa = &_NSConcreteStackBlock;
+    impl.Flags = flags;
+    impl.FuncPtr = fp;
+    Desc = desc;
+  }
+};
+```
+
+```C
+static void __main_block_func_0(struct __main_block_impl_0 *__cself) {
+  int a = __cself->a; // bound by copy
+
+            NSLog((NSString *)&__NSConstantStringImpl__var_folders_zz_jksy2fhn6kv3_yf8_wfwjhqh0000gq_T_main_5879a6_mi_0,a);
+        }
+
+static struct __main_block_desc_0 {
+  size_t reserved;
+  size_t Block_size;
+} __main_block_desc_0_DATA = { 0, sizeof(struct __main_block_impl_0)};
+int main(int argc, char * argv[]) {
+    NSString * appDelegateClassName;
+    /* @autoreleasepool */ { __AtAutoreleasePool __autoreleasepool; 
+
+
+        int a = 1;
+        void(*testBlock)(void) = ((void (*)())&__main_block_impl_0((void *)__main_block_func_0, &__main_block_desc_0_DATA, a));
+        ((void (*)(__block_impl *))((__block_impl *)testBlock)->FuncPtr)((__block_impl *)testBlock);
+
+        appDelegateClassName = NSStringFromClass(((Class (*)(id, SEL))(void *)objc_msgSend)((id)objc_getClass("AppDelegate"), sel_registerName("class")));
+    }
+    return UIApplicationMain(argc, argv, __null, appDelegateClassName);
+}
+```
+
+
+### 3. 使用外部变量的block
+
+
+## block拓展
+
+模仿swift高级函数
 
 
 ## block参考资料
