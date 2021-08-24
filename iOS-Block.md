@@ -7,7 +7,9 @@
   - _NSConcreteStackBlock - 保存在栈中的block，当函数返回时会被销毁
   - _NSConcreteMallocBlock - 保存在堆中的block, 当引用计数为0时会被销毁
 
-！！！默认block是`_NSConcreteStackBlock`类型，**为何要用`copy`修饰block**呢？这样可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，同时也可以实现{ }结束时，不会被销毁的目的。
+Q: **为何要用`copy`修饰block**呢？严格来说这个问题在ARC环境下是有问题的或者说过时的。
+A1: 其实这个表述方式指的是MRC环境下，block中使用了外部变量，默认是_NSConcreteStackBlock，存放在栈区，栈区的特点就是创建的对象随时可能被销毁,一旦被销毁后续再次调用空对象就可能会造成程序崩溃; 这个时候使用copy修饰，这可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，就可以避免block对象随时被销毁了。
+A2: 实际上在ARC下，通常只会看到_NSConcreteGlobalBlock与_NSConcreteMallocBlock, 因为系统会默认对使用外部变量的block进行copy操作，无论是用copy修饰还是strong修饰，最终都是先看是否引用了外部变量，之后不论是copy还是strong都执行了copy操作，新的类型是根据是否引用外部变量来决定的。
 
 
 ## 二、Block的使用
@@ -237,6 +239,82 @@ self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRe
 }
 ```
 
+### block类别
+
+有以下样例代码:
+
+```Objective-C
+@property (nonatomic, copy) void(^copyBlock)(void);
+@property (nonatomic, strong) void(^strongBlock)(void);
+```
+
+```Objective-C
+- (void)testBlockTypes {
+    
+    ///1.  没有引用外部变量
+    void(^block01)(void) = ^{
+        NSLog(@"within block01");
+    };
+    NSLog(@"block01-%@",block01);
+    
+    ///2.  引用外部变量
+    int a = 1;
+    void(^block02)(void) = ^{
+        NSLog(@"within block02-%d",a);
+    };
+    NSLog(@"block02-%@",block02);
+        
+    ///3.  直接打印输出引用外部变量的block copy
+    NSLog(@"block01 copy-%@",[block01 copy]);
+    
+    ///4.  定义了一个新的变量来接受，block的copy
+    void(^block03)(void) = [block02 copy];
+    NSLog(@"block03-%@",block03);
+    
+    ///5.  没有引用外部变量，但是是copy修饰的成员变量
+    self.copyBlock = ^{
+        NSLog(@"within self.copyBlock");
+    };
+    NSLog(@"copyBlock-%@",self.copyBlock);
+    
+    ///6.  没有引用外部变量，但是是strong修饰的成员变量
+    self.strongBlock = ^{
+        NSLog(@"within self.strongBlock");
+    };
+    NSLog(@"strongBlock-%@",self.strongBlock);
+}
+```
+
+执行结果:
+```
+1. block01-<__NSGlobalBlock__: 0x100e74b88>
+2. block02-<__NSMallocBlock__: 0x600001b701b0>
+3. block01 copy-<__NSGlobalBlock__: 0x100e74b88>
+4. block03-<__NSMallocBlock__: 0x600001b701b0>
+5. copyBlock-<__NSGlobalBlock__: 0x100e74bc8>
+6. strongBlock-<__NSGlobalBlock__: 0x100e74be8>
+```
+
+通过上面例子，我们可以看出：
+在默认ARC环境下，对于没有使用外部变量的block，都是__NSGlobalBlock__,保存在全局的静态block; 此时无论是copy操作，还是用copy, strong操作，最后都是__NSGlobalBlock__类型，这个通过上面3,5,6都可以看出来；
+对于使用外部变量，以及对其进行copy复制的，都会复制到堆区，变成__NSMallocBlock__.
+
+以上就可以验证开头的QA问答了！！！
+
+对于要验证MRC的，可以`在工程Build Phases的Compile Sources中,将需要切换为MRC的类文件后加上-fno-objc-arc即可`
+把上面的样例代码再执行一遍，得到结果如下:
+```
+1. block01-<__NSGlobalBlock__: 0x10bcbbb98>
+2. block02-<__NSStackBlock__: 0x7ffee4203980>
+3. block01 copy-<__NSGlobalBlock__: 0x10bcbbb98>
+4. block03-<__NSMallocBlock__: 0x6000017215c0>
+5. copyBlock-<__NSGlobalBlock__: 0x10bcbbbd8>
+6. strongBlock-<__NSGlobalBlock__: 0x10bcbbbf8>
+```
+可以看到2输出的结果就是__NSStackBlock__了，对其复制操作的4，得到结果就是__NSMallocBlock__。
+
+以上就是对开头QA的验证！
+
 ## 四、block的探索
 
 创建一个demo来了解block的内部结构， oc或者c的皆可。这里以oc创建的demo为例;
@@ -361,7 +439,7 @@ struct __main_block_impl_0 {
   }
 };
 ```
-在`__main_block_impl_0`中多了`int a;`这证明了前面的结论:`对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的`， 同时也可以证明捕获自动变量如何实现的，因为瞬间将变量捕获，所以不受外部修改的影响。
+在`__main_block_impl_0`中多了`int a;`这证明了前面的结论:`对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的`， 同时也可以证明捕获自动变量如何实现的，因为瞬间将变量捕获，所以不受外部修改的影响, 当然捕获了变量，复制到block内，block的size也会变化。
 
 其他源码中，也可以看到该变量`a`的存在
 ```C
@@ -413,9 +491,56 @@ int main(int argc, char * argv[]) {
 
 输入结果`test a: 10`, 说明外部变量已经被修改;
 
-再重复执行前面的步骤，获得新的
+再重复执行前面的步骤，获得新的`main.cpp`, 我们可以看到这次的内容与之前有很大区别
+```C
+struct __Block_byref_a_0 {
+  void *__isa;
+__Block_byref_a_0 *__forwarding;
+ int __flags;
+ int __size;
+ int a;
+};
 
+struct __main_block_impl_0 {
+  struct __block_impl impl;
+  struct __main_block_desc_0* Desc;
+  __Block_byref_a_0 *a; // by ref
+  __main_block_impl_0(void *fp, struct __main_block_desc_0 *desc, __Block_byref_a_0 *_a, int flags=0) : a(_a->__forwarding) {
+    impl.isa = &_NSConcreteStackBlock;
+    impl.Flags = flags;
+    impl.FuncPtr = fp;
+    Desc = desc;
+  }
+};
+static void __main_block_func_0(struct __main_block_impl_0 *__cself) {
+  __Block_byref_a_0 *a = __cself->a; // bound by ref
 
+            (a->__forwarding->a) = 10;
+            NSLog((NSString *)&__NSConstantStringImpl__var_folders_zz_jksy2fhn6kv3_yf8_wfwjhqh0000gq_T_main_464b53_mi_0,(a->__forwarding->a));
+        }
+static void __main_block_copy_0(struct __main_block_impl_0*dst, struct __main_block_impl_0*src) {_Block_object_assign((void*)&dst->a, (void*)src->a, 8/*BLOCK_FIELD_IS_BYREF*/);}
+
+static void __main_block_dispose_0(struct __main_block_impl_0*src) {_Block_object_dispose((void*)src->a, 8/*BLOCK_FIELD_IS_BYREF*/);}
+
+static struct __main_block_desc_0 {
+  size_t reserved;
+  size_t Block_size;
+  void (*copy)(struct __main_block_impl_0*, struct __main_block_impl_0*);
+  void (*dispose)(struct __main_block_impl_0*);
+} __main_block_desc_0_DATA = { 0, sizeof(struct __main_block_impl_0), __main_block_copy_0, __main_block_dispose_0};
+int main(int argc, char * argv[]) {
+    NSString * appDelegateClassName;
+    /* @autoreleasepool */ { __AtAutoreleasePool __autoreleasepool; 
+
+        __attribute__((__blocks__(byref))) __Block_byref_a_0 a = {(void*)0,(__Block_byref_a_0 *)&a, 0, sizeof(__Block_byref_a_0), 1};
+        void(*testBlock)(void) = ((void (*)())&__main_block_impl_0((void *)__main_block_func_0, &__main_block_desc_0_DATA, (__Block_byref_a_0 *)&a, 570425344));
+        ((void (*)(__block_impl *))((__block_impl *)testBlock)->FuncPtr)((__block_impl *)testBlock);
+
+        appDelegateClassName = NSStringFromClass(((Class (*)(id, SEL))(void *)objc_msgSend)((id)objc_getClass("AppDelegate"), sel_registerName("class")));
+    }
+    return UIApplicationMain(argc, argv, __null, appDelegateClassName);
+}
+```
 
 ## 五、block拓展
 
