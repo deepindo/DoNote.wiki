@@ -326,7 +326,8 @@ self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRe
 ## 四、block的探索
 
 创建一个demo来了解block的内部结构， oc或者c的皆可。这里以oc创建的demo为例;
-> 若是使用c的demo，使用LLVM编译器的clang命令可将含有block的Objective-C代码转换成C++的源代码, 命令`clang -rewrite-objc 源码文件名`
+> 若是使用c的demo，使用LLVM编译器的clang命令可将含有block的Objective-C代码转换成C++的源代码, 命令
+`clang -rewrite-objc main.c -o main.cpp` 或者 `clang -rewrite-objc 源码文件名`
 
 ### 1. 普通block
 
