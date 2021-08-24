@@ -1,19 +1,53 @@
-## block总述
+## 一、Block概述
 
-Block：带有自动变量的匿名函数。
-匿名函数：没有函数名的函数，一对{}包裹的内容是匿名函数的作用域。
-自动变量：栈上声明的一个变量不是静态变量和全局变量，是不可以在这个栈内声明的匿名函数中使用的，但在Block中却可以。
-虽然使用Block不用声明类，但是Block提供了类似Objective-C的类一样可以通过成员变量来保存作用域外变量值的方法，那些在Block的一对{}里使用到但却是在{}作用域以外声明的变量，就是Block截获的自动变量。
+> block是带有自动变量的匿名函数。**匿名函数**: 没有函数名的函数，一对{}包裹的内容是匿名函数的作用域。**自动变量**：栈上声明的一个变量不是静态变量和全局变量，是不可以在这个栈内声明的匿名函数中使用的，但在Block中却可以。虽然使用block不用声明类，但是block提供了类似Objective-C的类一样可以通过成员变量来保存作用域外变量值的方法，那些在block的一对{}里使用到但却是在{}作用域以外声明的变量，就是block捕获的自动变量。
 
-- **_NSConcreteStackBlock** - 栈中
-- **_NSConcreteGlobalBlock** - 数据区域中
-- **_NSConcreteMallocBlock** - 堆中
+### 1. block分类
+根据作用域不同，block分为如下三类:
+  - _NSConcreteGlobalBlock - 全局的静态block,不会访问任何外部变量
+  - _NSConcreteStackBlock - 保存在栈中的block，当函数返回时会被销毁
+  - _NSConcreteMallocBlock - 保存在堆中的block, 当引用计数为0时会被销毁
+
+！！！默认block是`_NSConcreteStackBlock`类型，为何要用copy修饰block呢？这样可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，同时也可以实现{ }结束时，不会被销毁的目的。
+
+#### 捕获外部变量
+
+#### block变量复制
+
+对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
+
+![](https://github.com/deepindo/DoNote/blob/main/block-capture-1.jpg)
+
+对于用 _ _block 修饰的外部变量引用，block 是复制其引用地址来实现访问的，如下图所示
+
+![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
+
+以上的会在后续论证
+
+#### block的循环引用
+
+Block的循环引用原理和解决方法大家都比较熟悉，此处将结合上文的介绍，介绍一种不常用的解决Block循环引用的方法和一种借助Block参数解决该问题的方法。
+Block循环引用原因：一个对象A有Block类型的属性，从而持有这个Block，如果Block的代码块中使用到这个对象A，或者仅仅是用用到A对象的属性，会使Block也持有A对象，导致两者互相持有，不能在作用域结束后正常释放。
+解决原理：对象A照常持有Block，但Block不能强引用持有对象A以打破循环。
+解决方法：
+方法一： 对Block内要使用的对象A使用_*_weak*进行修饰，Block对对象A弱引用打破循环。
 
 
+## 二、Block的使用
 
-## block的使用
+### 1. block的语法
 
-block的声明
+> block表达式语法
+`^ 返回值类型 (参数列表) {表达式}`
+
+> block变量语法
+`返回值类型 (^变量名)(参数列表) = Block表达式`
+
+后面章节会以实例来演示
+
+### 2. block的声明
+
+自定义了一个继承至NSObject的block研究类BlockResearch, 在里面编写了block的各种情况
 
 ```Objective-C
 typedef void(^Success)(NSData *response);
@@ -33,7 +67,9 @@ typedef void(^Failure)(NSString *message, int code);
 
 ```
 
-block的使用
+### 3. block的使用
+
+在比如ViewController.m中#import BlockResearch.h之后，开始编写具体使用的代码
 
 ```Objective-C
 - (void)testBlock {
@@ -94,7 +130,7 @@ block的使用
 }
 ```
 
-block当参数
+### 4. block当参数
 
 ```Objective-C
 // MARK: - block做为参数
@@ -128,29 +164,14 @@ block当参数
         NSLog(@"failure %@-%d",message, code);
     }];
 ```
-## 常见问题
 
-### block的循环引用
-
-### block的捕获
-
-### 变量复制
-
-对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
-
-![](https://github.com/deepindo/DoNote/blob/main/block-capture-1.jpg)
-
-对于用 __block 修饰的外部变量引用，block 是复制其引用地址来实现访问的，如下图所示
-
-![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
-
-## block的探索
+## 三、block的探索
 
 创建一个demo， oc或者c的皆可。这里以oc创建的demo为例;
 
 ### 1. 普通block
 
-1. 在main.m文件的main函数中，编写一个block如下:
+1.1 在main.m文件的main函数中，编写一个block如下:
 ```C
 int main(int argc, char * argv[]) {
     NSString * appDelegateClassName;
@@ -167,11 +188,11 @@ int main(int argc, char * argv[]) {
 }
 ```
 
-2. 在命令行cd到main.m所在的目录
-3. 使用clang工具，在命令行中执行其命令：`xcrun -sdk iphoneos clang -arch arm64 -rewrite-objc main.m`
-4. 使用命令`ls`，在当前目录中可以查看到多了一个文件：`main.cpp`
-5. 执行命令`open main.cpp`，就可以打开该文件
-6. 该文件中内容很多，可以从上往下过一遍，也可以通过关键字"StackBlock"搜索，快速定位到`__main_block_impl_0 `就是对应block的结构体代码了，如下:
+1.2. 在命令行cd到main.m所在的目录
+1.3. 使用clang工具，在命令行中执行其命令：`xcrun -sdk iphoneos clang -arch arm64 -rewrite-objc main.m`
+1.4. 使用命令`ls`，在当前目录中可以查看到多了一个文件：`main.cpp`
+1.5. 执行命令`open main.cpp`，就可以打开该文件
+1.6. 该文件中内容很多，可以从上往下过一遍，也可以通过关键字"StackBlock"搜索，快速定位到`__main_block_impl_0 `就是对应block的结构体代码了，如下:
 ```C
 struct __main_block_impl_0 {
   struct __block_impl impl;
@@ -297,12 +318,11 @@ int main(int argc, char * argv[]) {
 ### 3. 使用外部变量的block
 
 
-## block拓展
+## 四、block拓展
 
-模仿swift高级函数
+[iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b) - 涉及模仿swift高级函数
 
-
-## block参考资料
+## 五、block参考资料
 [iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b)
 <br/>
 [iOS Block用法和实现原理](https://blog.csdn.net/jeffasd/article/details/83212825)
