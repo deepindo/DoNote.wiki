@@ -7,7 +7,7 @@
   - _NSConcreteStackBlock - 保存在栈中的block，当函数返回时会被销毁(MRC)
   - _NSConcreteMallocBlock - 保存在堆中的block, 当引用计数为0时会被销毁(ARC&MRC)
 
-Q: **为何要用`copy`修饰block**呢？严格来说这个问题在ARC环境下是有问题的或者说过时的。
+Q: **为何要用`copy`修饰block**呢？(严格来说这个问题在ARC环境下是有问题的或者说过时的。)
 
 A1: 其实这个表述方式指的是MRC环境下，block中使用了外部变量，默认是_NSConcreteStackBlock，存放在栈区，栈区的特点就是创建的对象随时可能被销毁,一旦被销毁后续再次调用空对象就可能会造成程序崩溃; 这个时候使用copy修饰，这可以让block从栈中复制到堆中,变为`_NSConcreteMallocBlock`，程序员自己管理，就可以避免block对象随时被销毁了。
 
@@ -560,9 +560,15 @@ int main(int argc, char * argv[]) {
 [iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b) - 涉及模仿swift高级函数
 
 ## 六、block参考资料
-[iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b)
+
+[谈Objective-C block的实现](https://blog.devtang.com/2013/07/28/a-look-inside-blocks/)
 <br/>
 [iOS Block用法和实现原理](https://blog.csdn.net/jeffasd/article/details/83212825)
+<br/>
+[iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b)
+<br/>
+[Block为什么使用copy修饰](https://www.jianshu.com/p/64125b5617a4)
+
 <br/>
 [小码哥iOS学习笔记第八天: block的底层结构](https://juejin.cn/post/6844903792119382023)
 <br/>
