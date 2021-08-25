@@ -1,8 +1,8 @@
 # iOS开发知识目录
 
-目前很多学习资料都来自于戴铭老师:
+目前很多学习资料都来自于以下很多老师:
 
-戴铭: https://github.com/ming1016/study/wiki - [iOS 开发舆图](https://github.com/ming1016/study/wiki/iOS-开发舆图)
+戴铭: https://github.com/ming1016/study/wiki  -  [iOS 开发舆图](https://github.com/ming1016/study/wiki/iOS-开发舆图)
 
 王巍: https://onevcat.com/
 
