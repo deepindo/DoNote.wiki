@@ -12,59 +12,63 @@ objc属于Objective-C这门语言中的一个重要文件，接下来，我们�
 我们在顶部路径区域，操作，点击usr/include可以看到对应iOS结构如下图:
 ![](https://github.com/deepindo/DoNote/blob/main/usrinclude.jpg)
 
-Simulator - iSO 14.5
-Frameworks
-DeveloperFrameworks
-usr/include
 
-而objc.h属于usr/include目录中的其中一项，其他还有诸如:
-目录
-architecture
-arm
-arm64
-CommonCrypto
-device
-dispatch
-i386
-mach
-mach_debug
-mach-o
-machine
-malloc
-os
-pthread
-secure
-sys
-unicode
-uuid
-voucher
+我们可以看到主结构如下:
+* Simulator - iSO 14.5
+  - Frameworks
+  - DeveloperFrameworks
+  - usr/include
 
-独立.h文件
-assert.h
-Block.h
-cache.h
-math.h
-pthread.h
-regex.h
-stdio.h
-sqlite3.h
+而objc.h属于usr/include目录中的其中一项，其他挑选一些常见的列举如下:
+
+* usr/include
+  - 目录
+    - architecture
+    - arm
+    - arm64
+    - CommonCrypto
+    - device
+    - dispatch
+    - i386
+    - mach
+    - mach_debug
+    - mach-o
+    - machine
+    - malloc
+    - os
+    - pthread
+    - secure
+    - sys
+    - unicode
+    - uuid
+    - voucher
+  - 独立.h文件
+    - assert.h
+    - Block.h
+    - cache.h
+    - math.h
+    - pthread.h
+    - regex.h
+    - stdio.h
+    - sqlite3.h
 
 等耳熟能祥的名字. 若是需要研究其他类，可以参考路径来查找对应的文件。
 
 ### objc目录
 
-objc目录下包含以下文件:
-message.h
-module.modulemap
-NSObjCRuntime.h
-NSObject.h
-objc-api.h
-objc-auto.h
-objc-exception.h
-objc-sync.h
-objc.h
-ObjectiveC.apinotes
-runtime.h
+objc目录结构如下:
+* objc
+  - message.h
+  - module.modulemap
+  - NSObjCRuntime.h
+  - NSObject.h
+  - objc-api.h
+  - objc-auto.h
+  - objc-exception.h
+  - objc-sync.h
+  - objc.h
+  - ObjectiveC.apinotes
+  - runtime.h
 
 其中`message.h`、`NSObject.h`、`objc.h`、`runtime.h`等文件是最最常见的，接下来我们先来看看今天的主角:`objc.h`。
 ```Objective-C
