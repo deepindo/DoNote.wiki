@@ -329,7 +329,7 @@ self拥有成员变量cycleRetainBlock--->就持有cycleRetainBlock,  在cycleRe
 > 若是使用c的demo，使用LLVM编译器的clang命令可将含有block的Objective-C代码转换成C++的源代码, 命令
 `clang -rewrite-objc main.c -o main.cpp` 或者 `clang -rewrite-objc 源码文件名`
 
-### 1. 普通block
+### 1. 不使用外部变量的block
 
 1.1 在main.m文件的main函数中，编写一个block如下:
 ```C
@@ -562,7 +562,7 @@ int main(int argc, char * argv[]) {
 
 ## 五、block拓展
 
-[iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b) - 涉及模仿swift高级函数
+[iOS开发-由浅至深学习block](https://www.jianshu.com/p/29d70274374b) - 涉及模仿swift高级函数, 可以看一下这篇文章，思路很好！
 
 ## 六、block参考资料
 
