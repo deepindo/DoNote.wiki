@@ -19,7 +19,7 @@ objc属于Objective-C这门语言中的一个重要文件，接下来，我们�
   - DeveloperFrameworks
   - usr/include
 
-而objc.h属于usr/include目录中的其中一项，其他挑选一些常见的列举如下:
+而objc目录属于usr/include目录中的其中一项，其他挑选一些常见的列举如下:
 
 * usr/include
   - 目录
