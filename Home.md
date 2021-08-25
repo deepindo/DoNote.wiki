@@ -4,7 +4,11 @@
 
 戴铭: https://github.com/ming1016/study/wiki - [iOS 开发舆图](https://github.com/ming1016/study/wiki/iOS-开发舆图)
 
+王巍: https://onevcat.com/
+
 唐巧: http://blog.devtang.com/
+
+casa: https://casatwy.com/
 
 周小鱼: http://zhoulingyu.com/
 
