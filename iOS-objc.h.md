@@ -95,11 +95,85 @@ typedef struct objc_object *id;
 typedef struct objc_selector *SEL;
 ```
 
-`Class`、`id`、`SEL`分别对应三种结构体指针
+`Class`、`id`、`SEL`分别对应三种结构体指针， 其中objc_object里面内嵌的是`Class _Nonnull isa`, 也就是我们还是得看`objc_class`
 
-以上都是objc.h头文件对外公开的信息, 若是还需要更多的信息，我们就需要查看源码了: [objc4](https://opensource.apple.com/source/objc4/objc4-706/runtime/NSObject.mm)
+以上都是objc.h头文件对外公开的信息, 我们需要查看`objc_class`内部信息以及其他更多的信息，就需要查看源码了: [objc4](https://opensource.apple.com/source/objc4/objc4-706/runtime/NSObject.mm)
 
-打开下载后objc4代码，可以找到
+打开下载后objc4代码，可以找到结构如下:
+
+* objc
+  - Public Headers
+    - NSObjCRuntime.h
+    - NSObject.h
+    - message.h
+    - objc-api.h
+    - objc-auto.h
+    - objc-exception.h
+    - objc-sync.h
+    - objc.h
+    - runtime.h
+  - Private Headers
+    - objc-internal.h
+    - objc-abi.h
+    - maptable.h
+    - objc-gdb.h
+  - Project Headers
+    - objc-config.h
+    - objc-file.h
+    - objc-file-old.h
+    - objc-initialize.h
+    - objc-loadmethod.h
+    - objc-os.h
+    - objc-private.h
+    - objc-references.h
+    - objc-runtime-new.h
+    - objc-runtime-old.h
+    - objc-sel-set.h
+    - objc-weak.h
+  - Obsolete Headers - 废弃的就不列了
+  - Obsolete Source - 废弃的就不列了
+  - Source - 只挑部分列出来
+    - NSObjCRuntime.h
+    - NSObject.h
+    - message.h
+    - objc-api.h
+    - objc-auto.h
+    - objc-exception.h
+    - objc-sync.h
+    - objc.h
+    - runtime.h
+
+
+```Objective-C
+struct objc_class {
+    Class isa  OBJC_ISA_AVAILABILITY;
+
+#if !__OBJC2__
+    Class super_class                                        OBJC2_UNAVAILABLE;
+    const char *name                                         OBJC2_UNAVAILABLE;
+    long version                                             OBJC2_UNAVAILABLE;
+    long info                                                OBJC2_UNAVAILABLE;
+    long instance_size                                       OBJC2_UNAVAILABLE;
+    struct objc_ivar_list *ivars                             OBJC2_UNAVAILABLE;
+    struct objc_method_list **methodLists                    OBJC2_UNAVAILABLE;
+    struct objc_cache *cache                                 OBJC2_UNAVAILABLE;
+    struct objc_protocol_list *protocols                     OBJC2_UNAVAILABLE;
+#endif
+
+} OBJC2_UNAVAILABLE;
+/* Use `Class` instead of `struct objc_class *` */
+```
+
+可以看到内部还内嵌有其他如objc_ivar_list等结构体，我们先往下深入一下
+
+
+```Objective-C
+/// Defines a property attribute
+typedef struct {
+    const char *name;           /**< The name of the attribute */
+    const char *value;          /**< The value of the attribute (usually empty) */
+} objc_property_attribute_t;
+```
 
 ## 参考链接
 
