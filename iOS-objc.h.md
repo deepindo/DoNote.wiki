@@ -144,13 +144,13 @@ typedef struct {
 
 ```
 
-可以看出我们objc.h中常用的`Class`是`objc_class`类型的结构体指针，整理几者如下:
+可以看出上面的`objc.h`中常用的`Class`是`objc_class`类型的结构体指针，整理几者如下:
 ```Objective-C
 typedef struct objc_class *Class;
 typedef struct objc_object *id;
 typedef struct objc_selector *SEL;
 ```
-runtime.h中
+`runtime.h`中
 ```Objective-C
 typedef struct objc_method *Method;
 typedef struct objc_ivar *Ivar;
@@ -159,7 +159,7 @@ typedef struct objc_property *objc_property_t;
 typedef struct objc_object Protocol;
 ```
 
-可以看到`Class`、`id`、`SEL`、`Method``Ivar`、`Category`、`objc_property_t`、`Protocol`等分别对应的结构体指针， 其中objc_object里面内嵌的是`Class _Nonnull isa`, 也就是我们还是得看`objc_class`, struct嵌套，嵌套之深，随处可见。
+可以看到`Class`、`id`、`SEL`、`Method`、`Ivar`、`Category`、`objc_property_t`、`Protocol`等分别对应的结构体指针， 其中objc_object里面内嵌的是`Class _Nonnull isa`, 也就是我们还是得看`objc_class`, struct嵌套之多，随处可见; 嵌套之深，复杂异常。
 
 
 
