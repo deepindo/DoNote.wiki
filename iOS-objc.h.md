@@ -14,7 +14,7 @@ objc属于Objective-C这门语言中的一个重要文件，接下来，我们�
 
 
 我们可以看到主结构如下:
-* Simulator - iSO 14.5
+* Simulator - iOS 14.5
   - Frameworks
   - DeveloperFrameworks
   - usr/include
@@ -70,7 +70,9 @@ objc目录结构如下:
   - ObjectiveC.apinotes
   - runtime.h
 
-其中`message.h`、`NSObject.h`、`objc.h`、`runtime.h`等文件是最最常见的，接下来我们先来看看今天的主角:`objc.h`。
+其中`message.h`、`NSObject.h`、`objc.h`、`runtime.h`等文件是最最常见的。
+
+接下来我们先来看`objc.h`有什么信息:
 ```Objective-C
 /// An opaque type that represents an Objective-C class.
 typedef struct objc_class *Class;
@@ -88,14 +90,79 @@ typedef struct objc_object *id;
 typedef struct objc_selector *SEL;
 ```
 
-可以看出我们常用的`Class`是`objc_class`类型的结构体指针，整理几者如下:
+切换到"runtime.h"中, 看到信息如下:
+```Objective-C
+/// An opaque type that represents a method in a class definition.
+typedef struct objc_method *Method;
+
+/// An opaque type that represents an instance variable.
+typedef struct objc_ivar *Ivar;
+
+/// An opaque type that represents a category.
+typedef struct objc_category *Category;
+
+/// An opaque type that represents an Objective-C declared property.
+typedef struct objc_property *objc_property_t;
+
+struct objc_class {
+    Class _Nonnull isa  OBJC_ISA_AVAILABILITY;
+
+#if !__OBJC2__
+    Class _Nullable super_class                              OBJC2_UNAVAILABLE;
+    const char * _Nonnull name                               OBJC2_UNAVAILABLE;
+    long version                                             OBJC2_UNAVAILABLE;
+    long info                                                OBJC2_UNAVAILABLE;
+    long instance_size                                       OBJC2_UNAVAILABLE;
+    struct objc_ivar_list * _Nullable ivars                  OBJC2_UNAVAILABLE;
+    struct objc_method_list * _Nullable * _Nullable methodLists                    OBJC2_UNAVAILABLE;
+    struct objc_cache * _Nonnull cache                       OBJC2_UNAVAILABLE;
+    struct objc_protocol_list * _Nullable protocols          OBJC2_UNAVAILABLE;
+#endif
+
+} OBJC2_UNAVAILABLE;
+/* Use `Class` instead of `struct objc_class *` */
+
+#endif
+
+#ifdef __OBJC__
+@class Protocol;
+#else
+typedef struct objc_object Protocol;
+#endif
+
+/// Defines a method
+struct objc_method_description {
+    SEL _Nullable name;               /**< The name of the method */
+    char * _Nullable types;           /**< The types of the method arguments */
+};
+
+/// Defines a property attribute
+typedef struct {
+    const char * _Nonnull name;           /**< The name of the attribute */
+    const char * _Nonnull value;          /**< The value of the attribute (usually empty) */
+} objc_property_attribute_t;
+
+```
+
+可以看出我们objc.h中常用的`Class`是`objc_class`类型的结构体指针，整理几者如下:
 ```Objective-C
 typedef struct objc_class *Class;
 typedef struct objc_object *id;
 typedef struct objc_selector *SEL;
 ```
+runtime.h中
+```Objective-C
+typedef struct objc_method *Method;
+typedef struct objc_ivar *Ivar;
+typedef struct objc_category *Category;
+typedef struct objc_property *objc_property_t;
+typedef struct objc_object Protocol;
+```
 
-`Class`、`id`、`SEL`分别对应三种结构体指针， 其中objc_object里面内嵌的是`Class _Nonnull isa`, 也就是我们还是得看`objc_class`
+可以看到`Class`、`id`、`SEL`、`Method``Ivar`、`Category`、`objc_property_t`、`Protocol`等分别对应的结构体指针， 其中objc_object里面内嵌的是`Class _Nonnull isa`, 也就是我们还是得看`objc_class`, struct嵌套，嵌套之深，随处可见。
+
+
+
 
 以上都是objc.h头文件对外公开的信息, 我们需要查看`objc_class`内部信息以及其他更多的信息，就需要查看源码了: [objc4](https://opensource.apple.com/source/objc4/objc4-706/runtime/NSObject.mm)
 
@@ -133,16 +200,44 @@ typedef struct objc_selector *SEL;
   - Obsolete Headers - 废弃的就不列了
   - Obsolete Source - 废弃的就不列了
   - Source - 只挑部分列出来
-    - NSObjCRuntime.h
-    - NSObject.h
-    - message.h
-    - objc-api.h
-    - objc-auto.h
-    - objc-exception.h
-    - objc-sync.h
-    - objc.h
-    - runtime.h
+    - hashtable2.mm
+    - maptable.mm
+    - NSObject.mm
+    - Protocol.mm
+    - objc-accessors.mm
+    - objc-auto.mm
+    - objc-block-trampolines.mm
+    - objc-cache.mm
+    - objc-cache-old.mm
+    - objc-class-old.mm
+    - objc-class.mm
+    - objc-errors.mm
+    - objc-exception.mm
+    - objc-file.mm
+    - objc-file-old.mm
+    - objc-initialize.mm
+    - objc-layout.mm
+    - objc-load.mm
+    - objc-loadmethod.mm
+    - objc-lockdebug.mm
+    - objc-opt.mm
+    - objc-os.mm
+    - objc-references.mm
+    - objc-runtime-new.mm
+    - objc-runtime-old.mm
+    - objc-runtime.mm
+    - objc-sel-set.mm
+    - objc-sel-table.s
+    - objc-sel.mm
+    - objc-sel-old.mm
+    - objc-sync.mm
+    - objc-typeencoding.mm
+    - 剩下一些*.s & *.d文件不列
 
+
+可以看到，`Public Headers`里面正好是我们之前苹果公开的头文化，`Private Headers`以及`Project Headers`也是头文件只是没有公开，`Obsolete Headers`与`Obsolete Source`已经废弃，就不看到，主要看`Source`里面，其中message.mm、NSObject.mm、objc.mm、runtime.mm等文件是最最常见的.
+
+全局搜索`objc_class`, 可以看到对应源代码是在
 
 ```Objective-C
 struct objc_class {
