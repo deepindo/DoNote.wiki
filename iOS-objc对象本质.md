@@ -60,7 +60,7 @@ typedef struct objc_selector *SEL;
 可以看到Class是objc_class类型的结构体`指针`，id对象是objc_object类型的结构体`指针`，而objc_object结构体本身里面又有一个Class类型的isa，也就是Class与id都与objc_class有关.
 
 相同的方法，再到"open quickly"搜索框中，输入`runtime.h`, 敲下enter键，即可看到runtime.h头文件的内容如下图(当前也可以直接在上一步objc.h文件上方路径处直接切换到runtime.h), 然后找到objc_class：
-```
+```Objective-C
 struct objc_class {
     Class _Nonnull isa  OBJC_ISA_AVAILABILITY;
 
@@ -81,6 +81,23 @@ struct objc_class {
 ```
 
 可以看出，objc_class也是一个结构体，这点和objc_object结构体类似，但objc_class相比于objc_object，除了共有的isa，还多出许多属性；
+```Objective-C
+  - Class _Nullable super_class; - 父类
+  - const char * _Nonnull name;  
+  - long version;               
+  - long info;                   
+  - long instance_size;         
+  - struct objc_ivar_list * _Nullable ivars;                     - 变量列表
+  - struct objc_method_list * _Nullable * _Nullable methodLists; - 方法列表
+  - struct objc_cache * _Nonnull cache;                          - 缓存
+  - struct objc_protocol_list * _Nullable protocols;             - 协议列表
+```
+
+
+
+
+
+
 
 ## struct结构体
 
