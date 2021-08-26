@@ -37,6 +37,7 @@ A：女朋友？想多了，不过确实当初听过一个段子，单身么，n
 
 那么是不是可以说: 类就是NSObject呢？结论如何，我们通过objc的源码来分析验证。
 
+### Class、objc_class、objc_object
 在xcode中打开一个任意一个objc项目，按下<kbd>shift</kbd> + <kbd>command</kbd> + <kbd>O</kbd>组合快捷键，
 
 在"open quickly"搜索框中，输入`objc.h`, 敲下enter键，即可看到objc.h头文件的内容如下图：
@@ -95,15 +96,41 @@ struct objc_class {
 
 也就是说objc_object仅有一个isa，而objc_class除了isa，还有super_class
 
+那么实例化对象(instance、id、object)、子类(subClass)、父类(superClass、也有叫超类的)、根类(rootClass)四者之间的关系可以如下图展示:
+![](https://github.com/deepindo/DoNote/blob/main/class_03.jpg)
 
+若是再把isa的指向关系考虑进去，就可以如下图来表示了:
 ![](https://github.com/deepindo/DoNote/blob/main/class-02.jpeg)
 
+### NSObject
 
+> 对于NSObject到底源于哪里，[objc4](https://opensource.apple.com/source/objc4/objc4-706/runtime/NSObject.mm)中的NSObject.mm也是看不到的，可以参考[详细信息](https://github.com/deepindo/DoNote/wiki/iOS-objc4)
+
+一般高级语言都是如下的关系：
+`机器语言`--->`汇编语言`--->`C\C++`--->`Objective-C`
+
+objc基于C\C++, 那么我们将objc转为c代码，即可查看NSObject的来源, 步骤如下:
+1. 在命令行cd到objc项目的main.m所在的目录<br/>
+2. 在命令行中执行其命令：`xcrun -sdk iphoneos clang -arch arm64 -rewrite-objc main.m -o main_arm64.cpp`<br/>
+3. 使用命令`ls`，在当前目录中可以查看到多了一个文件：`main.cpp`<br/>
+4. 执行命令`open main.cpp`，就可以打开该文件<br/>
+5. 全局搜索`NSObject`可以找到如下代码:
+```Objective-C
+struct NSObject_IMPL {
+    Class isa;
+};
+```
+
+NSObject也是一个struct结构体，同objc_object一样拥有isa指针.
 
 > 若还想深入了解，就得搞清楚`struct`结构体和`isa`了。
 
 ## struct结构体
 
 ## isa
+
+
+
+
 
 1）分配空间  2）初始化   3）返回地址
