@@ -99,6 +99,9 @@ struct objc_class {
 ![](https://github.com/deepindo/DoNote/blob/main/class-02.jpeg)
 
 
+
+> 若还想深入了解，就得搞清楚`struct`结构体和`isa`了。
+
 ## struct结构体
 
 ## isa
