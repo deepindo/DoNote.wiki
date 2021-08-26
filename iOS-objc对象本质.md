@@ -3,29 +3,87 @@ Q：对于objc这门语言，核心思想就是面向对象，那么何为对象
 A：女朋友？想多了，不过确实当初听过一个段子，单身么，new一个对象。这也算程序员的一种幽默了。
 
 ## 开篇
-接下来，我们就来分析一下objc的对象到底是什么。
+对于对象，按字面意思翻译是: object。在实际场景中，我们可能听到、看到或者表述的方式各异，不一定准确，下面我们先来看看oc中相关的词语有哪些:
 
-对于对象，字面意思object， 在实际环境中，我们可能听到，看到或者表述的不一定准确，下面我们先来看看oc中相关的词语有哪些:
+* 实例化对象(instance、id、object)、
+* 类对象(Class)、
+* 子类(subClass)、
+* 父类(superClass、也有叫超类的): 
+* 根类(rootClass): 
+* 元类(metaClass):
+* 根元类:
+* 分类(category)、
+* 扩展(extension)、
+* 变量(variable): 实例变量、成员变量、关联对象、
+* 属性(property): 私有属性、公有属性、只读属性、只读属性
+* 方法(method):
 
-实例化对象(instance、id、object)、
-类对象(Class)、
-子类(subClass)、
-父类(superClass、也有叫超类的): 
-根类(rootClass): 
-元类(metaClass):
-根元类:
-分类(category)、
-扩展(extension)、
-变量(variable): 实例变量、成员变量、关联对象、
-属性(property): 私有属性、公有属性、只读属性、只读属性
-方法(method):
+## 对象、类、NSObject的关系
 
-## 对象、类、NSObject
+**对象**: 我们通常会说new(等同于alloc + init)一个对象，创建一个对象等，这些对象可能是属于UIKit框架中的：UIView类型的、UIButton类型、UILabel类型、UIViewController类型的，以及自定义控件类型的；也有可能直接创建一个NSObject类型的对象等等, 也就是说要有一个对象，首先得有一个类。
 
-## isa
+**类**: 字面翻译就是:class. 但实际场景中，我们会用到如下的一些方法:
+```Objective-C
+@property (readonly) Class superclass;
+- (Class)class OBJC_SWIFT_UNAVAILABLE("use 'type(of: anObject)' instead");
+
+- (BOOL)isKindOfClass:(Class)aClass;
+- (BOOL)isMemberOfClass:(Class)aClass;
+- (BOOL)conformsToProtocol:(Protocol *)aProtocol;
+```
+去获取对象的类，父类，却没有用`[Class new]`或者`[[Class all]init]`的形式去创建过对象。
+
+**NSObject**: 之前整理过关于NSObject信息[](https://github.com/deepindo/DoNote/wiki/iOS-NSObject), 里面包含了NSObject的头文件信息、源码、以及UI层面的继承关系图, 可以详细查看一下。不难发现，我们常用的控件，我们通常所谓的`类`其实都源于`NSObject`。
+
+那么是不是可以说: 类就是NSObject呢？结论如何，我们通过objc的源码来分析验证。
+
+在xcode中打开一个任意一个objc项目，按下<kbd>shift</kbd> + <kbd>command</kbd> + <kbd>O</kbd>组合快捷键，
+
+在"open quickly"搜索框中，输入`objc.h`, 敲下enter键，即可看到objc.h头文件的内容如下图：
+```Objective-C
+/// An opaque type that represents an Objective-C class.
+typedef struct objc_class *Class;
+
+/// Represents an instance of a class.
+struct objc_object {
+    Class _Nonnull isa  OBJC_ISA_AVAILABILITY;
+};
+
+/// A pointer to an instance of a class.
+typedef struct objc_object *id;
+#endif
+
+/// An opaque type that represents a method selector.
+typedef struct objc_selector *SEL;
+```
+
+可以看到Class是objc_class类型的结构体`指针`，id对象是objc_object类型的结构体`指针`，而objc_object结构体本身里面又有一个Class类型的isa，也就是Class与id都与objc_class有关.
+
+相同的方法，再到"open quickly"搜索框中，输入`runtime.h`, 敲下enter键，即可看到runtime.h头文件的内容如下图(当前也可以直接在上一步objc.h文件上方路径处直接切换到runtime.h), 然后找到objc_class：
+```
+struct objc_class {
+    Class _Nonnull isa  OBJC_ISA_AVAILABILITY;
+
+#if !__OBJC2__
+    Class _Nullable super_class                              OBJC2_UNAVAILABLE;
+    const char * _Nonnull name                               OBJC2_UNAVAILABLE;
+    long version                                             OBJC2_UNAVAILABLE;
+    long info                                                OBJC2_UNAVAILABLE;
+    long instance_size                                       OBJC2_UNAVAILABLE;
+    struct objc_ivar_list * _Nullable ivars                  OBJC2_UNAVAILABLE;
+    struct objc_method_list * _Nullable * _Nullable methodLists                    OBJC2_UNAVAILABLE;
+    struct objc_cache * _Nonnull cache                       OBJC2_UNAVAILABLE;
+    struct objc_protocol_list * _Nullable protocols          OBJC2_UNAVAILABLE;
+#endif
+
+} OBJC2_UNAVAILABLE;
+/* Use `Class` instead of `struct objc_class *` */
+```
+
+可以看出，objc_class也是一个结构体，这点和objc_object结构体类似，但objc_class相比于objc_object，除了共有的isa，还多出许多属性；
 
 ## struct结构体
 
-
+## isa
 
 1）分配空间  2）初始化   3）返回地址
