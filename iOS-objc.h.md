@@ -164,80 +164,9 @@ typedef struct objc_object Protocol;
 
 
 
-以上都是objc.h头文件对外公开的信息, 我们需要查看`objc_class`内部信息以及其他更多的信息，就需要查看源码了: [objc4](https://opensource.apple.com/source/objc4/objc4-706/runtime/NSObject.mm)
+以上都是objc.h头文件对外公开的信息, 我们需要查看`objc_class`内部信息以及其他更多的信息，就需要查看源码了: [objc4](https://opensource.apple.com/source/objc4/objc4-706/runtime/NSObject.mm), objc4源码的详情信息查看[iOS-objc4](https://github.com/deepindo/DoNote/wiki/iOS-objc4)这篇文章。
 
-打开下载后objc4代码，可以找到结构如下:
-
-* objc
-  - Public Headers
-    - NSObjCRuntime.h
-    - NSObject.h
-    - message.h
-    - objc-api.h
-    - objc-auto.h
-    - objc-exception.h
-    - objc-sync.h
-    - objc.h
-    - runtime.h
-  - Private Headers
-    - objc-internal.h
-    - objc-abi.h
-    - maptable.h
-    - objc-gdb.h
-  - Project Headers
-    - objc-config.h
-    - objc-file.h
-    - objc-file-old.h
-    - objc-initialize.h
-    - objc-loadmethod.h
-    - objc-os.h
-    - objc-private.h
-    - objc-references.h
-    - objc-runtime-new.h
-    - objc-runtime-old.h
-    - objc-sel-set.h
-    - objc-weak.h
-  - Obsolete Headers - 废弃的就不列了
-  - Obsolete Source - 废弃的就不列了
-  - Source - 只挑部分列出来
-    - hashtable2.mm
-    - maptable.mm
-    - NSObject.mm
-    - Protocol.mm
-    - objc-accessors.mm
-    - objc-auto.mm
-    - objc-block-trampolines.mm
-    - objc-cache.mm
-    - objc-cache-old.mm
-    - objc-class-old.mm
-    - objc-class.mm
-    - objc-errors.mm
-    - objc-exception.mm
-    - objc-file.mm
-    - objc-file-old.mm
-    - objc-initialize.mm
-    - objc-layout.mm
-    - objc-load.mm
-    - objc-loadmethod.mm
-    - objc-lockdebug.mm
-    - objc-opt.mm
-    - objc-os.mm
-    - objc-references.mm
-    - objc-runtime-new.mm
-    - objc-runtime-old.mm
-    - objc-runtime.mm
-    - objc-sel-set.mm
-    - objc-sel-table.s
-    - objc-sel.mm
-    - objc-sel-old.mm
-    - objc-sync.mm
-    - objc-typeencoding.mm
-    - 剩下一些*.s & *.d文件不列
-
-
-可以看到，`Public Headers`里面正好是我们之前苹果公开的头文化，`Private Headers`以及`Project Headers`也是头文件只是没有公开，`Obsolete Headers`与`Obsolete Source`已经废弃，就不看到，主要看`Source`里面，其中message.mm、NSObject.mm、objc.mm、runtime.mm等文件是最最常见的.
-
-全局搜索`objc_class`, 可以看到对应源代码是在
+打开下载后objc4代码，全局搜索`objc_class`, 可以看到对应源代码是在
 
 ```Objective-C
 struct objc_class {
