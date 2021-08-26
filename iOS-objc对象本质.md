@@ -93,10 +93,10 @@ struct objc_class {
   - struct objc_protocol_list * _Nullable protocols;             - 协议列表
 ```
 
+也就是说objc_object仅有一个isa，而objc_class除了isa，还有super_class
 
 
-
-
+![](https://github.com/deepindo/DoNote/blob/main/class-02.jpeg)
 
 
 ## struct结构体
