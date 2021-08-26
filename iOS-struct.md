@@ -9,3 +9,11 @@ struct是oc的基础
     NSString *s = [NSString new];
 
                   1）分配空间  2）初始化   3）返回地址
+
+
+https://www.jianshu.com/p/af3c9c757b4e
+
+http://www.cocoachina.com/articles/896243?filter=mac
+
+https://juejin.cn/post/6971718042560495629
+
