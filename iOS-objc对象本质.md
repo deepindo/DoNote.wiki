@@ -1,5 +1,5 @@
 ## 序
-Q：对于objc这门语言，核心思想就是面向对象，那么何为对象呢？
+Q：对于objc这门语言，核心思想就是面向对象，那么何为对象呢？<br/>
 A：女朋友？想多了，不过确实当初听过一个段子，单身么，new一个对象。这也算程序员的一种幽默了。
 
 ## 开篇
@@ -31,7 +31,7 @@ A：女朋友？想多了，不过确实当初听过一个段子，单身么，n
 - (BOOL)isMemberOfClass:(Class)aClass;
 - (BOOL)conformsToProtocol:(Protocol *)aProtocol;
 ```
-去获取对象的类，父类，却没有用`[Class new]`或者`[[Class all]init]`的形式去创建过对象。
+去获取对象的`类`、`父类`，却没有用`[Class new]`或者`[[Class all]init]`的形式去创建过对象。
 
 **NSObject**: 之前整理过关于NSObject信息[](https://github.com/deepindo/DoNote/wiki/iOS-NSObject), 里面包含了NSObject的头文件信息、源码、以及UI层面的继承关系图, 可以详细查看一下。不难发现，我们常用的控件，我们通常所谓的`类`其实都源于`NSObject`。
 
