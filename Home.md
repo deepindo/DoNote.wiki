@@ -1,8 +1,8 @@
 # iOS开发知识目录
 
-目前很多学习资料都来自于以下很多老师:
+整理了一些有用的链接：
 
-戴铭: https://github.com/ming1016/study/wiki  -  [iOS 开发舆图](https://github.com/ming1016/study/wiki/iOS-开发舆图)
+戴铭: https://github.com/ming1016/study/wiki - ([iOS 开发舆图](https://github.com/ming1016/study/wiki/iOS-开发舆图))
 
 王巍: https://onevcat.com/
 
@@ -11,6 +11,8 @@
 casa: https://casatwy.com/
 
 周小鱼: http://zhoulingyu.com/
+
+Apple Open Source: https://opensource.apple.com/
 
 
 TODO：
