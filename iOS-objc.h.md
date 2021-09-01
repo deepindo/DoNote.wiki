@@ -6,11 +6,11 @@ objc属于Objective-C这门语言中的一个重要文件，接下来，我们�
 在xcode中打开一个任意一个objc项目，按下<kbd>shift</kbd> + <kbd>command</kbd> + <kbd>O</kbd>组合快捷键，
 
 在"open quickly"搜索框中，输入`objc.h`, 敲下enter键，即可看到objc.h头文件的内容如下图：
-![](https://github.com/deepindo/DoNote/blob/main/objc.jpg)
+![](https://github.com/deepindo/DoNote/blob/main/resources/objc.jpg)
 
 ### 关联信息
 我们在顶部路径区域，操作，点击usr/include可以看到对应iOS结构如下图:
-![](https://github.com/deepindo/DoNote/blob/main/usrinclude.jpg)
+![](https://github.com/deepindo/DoNote/blob/main/resources/usrinclude.jpg)
 
 
 我们可以看到主结构如下:
