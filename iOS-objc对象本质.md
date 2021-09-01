@@ -97,10 +97,10 @@ struct objc_class {
 也就是说objc_object仅有一个isa，而objc_class除了isa，还有super_class
 
 那么实例化对象(instance、id、object)、子类(subClass)、父类(superClass、也有叫超类的)、根类(rootClass)四者之间的关系可以如下图展示:
-![](https://github.com/deepindo/DoNote/blob/main/class_03.jpg)
+![](https://github.com/deepindo/DoNote/blob/main/resources/class_03.jpg)
 
 若是再把isa的指向关系考虑进去，就可以如下图来表示了:
-![](https://github.com/deepindo/DoNote/blob/main/class-02.jpeg)
+![](https://github.com/deepindo/DoNote/blob/main/resources/class-02.jpeg)
 
 ### NSObject
 
