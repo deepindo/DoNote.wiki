@@ -1542,7 +1542,11 @@ void (gOriginalViewDidAppear)(id, SEL, BOOL);void newViewDidAppear(UIViewControl
      }
 }
 ```
-通过Method Swizzling可以把事件代码或Logging，Authentication，Caching等跟主要业务逻辑代码解耦。这种处理方式叫做Cross Cutting Concerns<http://en.wikipedia.org/wiki/Cross-cutting_concern> 用Method Swizzling动态给指定的方法添加代码解决Cross Cutting Concerns的编程方式叫Aspect Oriented Programming <http://en.wikipedia.org/wiki/Aspect-oriented_programming> 目前有些第三方库可以很方便的使用AOP，比如Aspects <https://github.com/steipete/Aspects> 这里是使用Aspects的范例<https://github.com/okcomp/AspectsDemo>
+通过Method Swizzling可以把事件代码或Logging，Authentication，Caching等跟主要业务逻辑代码解耦。这种处理方式叫做Cross Cutting Concerns<http://en.wikipedia.org/wiki/Cross-cutting_concern> <br/>
+用Method Swizzling动态给指定的方法添加代码解决Cross Cutting Concerns的编程方式叫Aspect Oriented Programming <http://en.wikipedia.org/wiki/Aspect-oriented_programming> <br/>
+目前有些第三方库可以很方便的使用AOP，比如Aspects <https://github.com/steipete/Aspects> 这里是使用Aspects的范例<https://github.com/okcomp/AspectsDemo>
+<br/>
 
+## 参考链接
 
-来源：https://github.com/ming1016/study/wiki/Objc-Runtime
+[Objc-Runtime](https://github.com/ming1016/study/wiki/Objc-Runtime)
