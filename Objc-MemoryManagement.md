@@ -30,7 +30,6 @@
 (<span class="hljs-number">6</span>).分配效率的比较
 栈区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;栈是操作系统提供的数据结构&#xff0c;计算机会在底层对栈提供支持&#xff1a;分配专门的寄存器存放栈的地址&#xff0c;压栈出栈都有专门的指令执行&#xff0c;这就决定了栈的效率比较高。
 堆区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;堆则是C/C&#43;&#43;函数库提供的&#xff0c;它的机制是很复杂的&#xff0c;例如为了分配一块内存&#xff0c;库函数会按照一定的算法&#xff08;具体的算法可以参考数据结构/操作系统&#xff09;在堆内存中搜索可用的足够大小的空间&#xff0c;如果没有足够大小的空间&#xff08;可能是由于内存碎片太多&#xff09;&#xff0c;就有可能调用系统功能去增加程序数据段的内存空间&#xff0c;这样就有机会分到足够大小的内存&#xff0c;然后进行返回。显然&#xff0c;堆的效率比栈要低得多。&#96;</code></pre> 
-<p>队列&#xff08;Queue&#xff09;</p> 
 
 
 
