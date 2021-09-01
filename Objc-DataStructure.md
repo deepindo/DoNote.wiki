@@ -119,18 +119,14 @@ struct是oc的基础
 NSString *s = [NSString new];
 1）分配空间  2）初始化   3）返回地址
 
-[1. 堆、栈、程序区、静态数据区、字符常量区的介绍与区别](https://blog.csdn.net/RazilFelix/article/details/53609571)<br/>
-[2. 管理对象内存的数据结构以及操作算法--SideTables、RefcountMap、weak_table_t](http://www.cocoachina.com/articles/19030)<br/>
+
 
 ## 参考链接
 
 [iOS 数据结构总结](https://blog.csdn.net/u010742414/article/details/78260301)<br/>
 [iOS-数据结构](https://blog.csdn.net/liu_yun_long/article/details/101351354?utm_term=ios%E4%BB%80%E4%B9%88%E6%98%AF%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84&utm_medium=distribute.pc_aggpage_search_result.none-task-blog-2~all~sobaiduweb~default-0-101351354&spm=3001.4430)<br/>
 [iOS有哪些数据类型/基本数据类型？](https://www.cnblogs.com/Free-Thinker/p/11101145.html)<br/>
-
-https://www.jianshu.com/p/af3c9c757b4e
-
-http://www.cocoachina.com/articles/896243?filter=mac
-
-https://juejin.cn/post/6971718042560495629
+[C语言和OC的结构体(struct)](https://www.jianshu.com/p/af3c9c757b4e)<br/>
+[iOS中编写高效能结构体的7个要点](http://www.cocoachina.com/articles/896243?filter=mac)<br/>
+[OC底层原理之《内存对齐原则》](https://juejin.cn/post/6971718042560495629)<br/>
 
