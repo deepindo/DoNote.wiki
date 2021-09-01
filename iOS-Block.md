@@ -196,11 +196,11 @@ a = 20
 
 对于 block 外的变量引用，block 默认是将其复制到其数据结构中来实现访问的，如下图所示
 
-![](https://github.com/deepindo/DoNote/blob/main/block-capture-1.jpg)
+![](https://github.com/deepindo/DoNote/blob/main/resources/block-capture-1.jpg)
 
 对于用 _ _block 修饰的外部变量引用，block 是复制其引用地址来实现访问的，如下图所示
 
-![](https://github.com/deepindo/DoNote/blob/main/block-capture-2.jpg)
+![](https://github.com/deepindo/DoNote/blob/main/resources/block-capture-2.jpg)
 
 以上的结论会在block探索章节得到验证
 
