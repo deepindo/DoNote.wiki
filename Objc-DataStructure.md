@@ -129,4 +129,5 @@ NSString *s = [NSString new];
 [C语言和OC的结构体(struct)](https://www.jianshu.com/p/af3c9c757b4e)<br/>
 [iOS中编写高效能结构体的7个要点](http://www.cocoachina.com/articles/896243?filter=mac)<br/>
 [OC底层原理之《内存对齐原则》](https://juejin.cn/post/6971718042560495629)<br/>
-
+[iOS_NSSet与NSArray的区别](https://blog.csdn.net/siwen1990/article/details/52702799)<br/>
+[iOSNSSet 和 NSArray的区别](https://cloud.tencent.com/developer/article/1645998)<br/>
