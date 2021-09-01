@@ -1,4 +1,8 @@
 
+[1. 堆、栈、程序区、静态数据区、字符常量区的介绍与区别](https://blog.csdn.net/RazilFelix/article/details/53609571)
+
+[2. 管理对象内存的数据结构以及操作算法--SideTables、RefcountMap、weak_table_t](http://www.cocoachina.com/articles/19030)
+
 struct是oc的基础
 
 结构体初始化后不能在定义
