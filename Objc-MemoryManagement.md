@@ -1,5 +1,20 @@
 
 
+- 内存知识
+  - 堆
+  - 栈
+  - BSS段
+  - 代码段
+  - 常量区
+- 内存管理分类
+  - 修饰符
+  - 内存泄漏
+  - 内存溢出
+- 管理内存
+  - @autoreleasepool
+  - 
+
+
 https://www.jianshu.com/p/f01c5c2457e5
 
 https://segmentfault.com/q/1010000000520778
