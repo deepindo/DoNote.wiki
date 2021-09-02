@@ -1,5 +1,13 @@
 
 
+https://www.jianshu.com/p/f01c5c2457e5
+
+https://segmentfault.com/q/1010000000520778
+
+https://blog.sunnyxx.com/2014/10/15/behind-autorelease/
+
+https://zhuanlan.zhihu.com/p/338988149
+
 ```Objective-C
    Person *p1 = [Person alloc];
    NSObject *p2 = [p1 init];
