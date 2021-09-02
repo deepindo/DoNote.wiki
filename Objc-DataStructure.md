@@ -122,11 +122,11 @@ id类型可以表示任何类型，一般只是表示对象类型，不表示基
 - int类型代表整数，它的十六进制表示方式:OxFFED0D.<br/>
 - 在使用NSLog函数中格式化字符串使用%i表示十进制的整数，%o(字母o)表示8进制整数，%#x表示十六进制整数，它的取值范围是与设备相关的，无法一概而论。
 
-##### 1.3. 布尔 bool
+##### 1.1.1. 布尔 bool
 
 在计算机内部以int类型存储, 布尔类型是_Bool(别名BOOL),取值范围是1或0，其中1可以用TURE和YES表示，0可以用FALSE和NO表示。
 
-##### 1.4. 枚举类型 enum
+##### 1.1.2. 枚举类型 enum
 
 枚举类型(在计算机内部以int类型存储):如果需要定义一组相关常量，可以采用枚举类型，把这些常量定义成一个类型，例如游戏在上、下、左、右方向，可以枚举类型:enum direction{up,down,left,right}.其中，up从0开始，down是1，以此类推加1。如果不想从0开始，也可以指定初始值，如:enum direction{up=1,down,left,right}。
 
@@ -182,6 +182,7 @@ OC的基本数据类型主要来源于C中的基本数据类型、C中的构造�
 
 ### 6. OC对象数据类型
 
+OC中的Cocoa框架类型如下，主要是在`Foundation`中，结构如下:
 - Cocoa类型
     - C基本数据类型-变名
       - CGFloat
@@ -199,6 +200,30 @@ OC的基本数据类型主要来源于C中的基本数据类型、C中的构造�
       - NSString
       - NSMutableString
       - NSNumber
+
+#### NSNumber
+
+```Objective-C
+@interface NSNumber : NSValue
+
+- (NSNumber *)initWithChar:(char)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithUnsignedChar:(unsigned char)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithShort:(short)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithUnsignedShort:(unsigned short)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithInt:(int)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithUnsignedInt:(unsigned int)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithLong:(long)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithUnsignedLong:(unsigned long)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithLongLong:(long long)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithUnsignedLongLong:(unsigned long long)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithFloat:(float)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithDouble:(double)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithBool:(BOOL)value NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithInteger:(NSInteger)value API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0)) NS_DESIGNATED_INITIALIZER;
+- (NSNumber *)initWithUnsignedInteger:(NSUInteger)value API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0)) NS_DESIGNATED_INITIALIZER;
+```
+可以看到NSNumber继承自NSValue, NSValue继承自NSObject; NSNumber有继承自C的各种初始化方法。
+
 
 
 /* nil、NULL、NSNull */
