@@ -98,6 +98,8 @@ OC数据类型 = C数据类型 + Cocoa类型
 
 ## 三、数据类型详解
 
+![](https://github.com/deepindo/DoNote/blob/main/resources/NSObjectTree-DataType.png)
+
 OC中可用的数据类型可以分为: `C基本数据类型`和`OC对象数据类型`两大类。接下来我们将详细分析一下之间的关联。
 
 ```Objective-C
