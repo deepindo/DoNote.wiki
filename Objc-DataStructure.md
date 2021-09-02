@@ -244,6 +244,17 @@ OC中的Cocoa框架类型如下，主要是在`Foundation`中，结构如下:
     } _internal;
 }
 ```
+```Objective-C
+@interface NSRegularExpression : NSObject <NSCopying, NSSecureCoding> {
+    @protected   // all instance variables are private
+    NSString *_pattern;
+    NSUInteger _options;
+    void *_internal;
+    id _reserved1;
+    int32_t _checkout;
+    int32_t _reserved2;
+}
+```
 
 /* nil、NULL、NSNull */
 /* id */
