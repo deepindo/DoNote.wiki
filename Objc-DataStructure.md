@@ -84,7 +84,7 @@ OC数据类型 = C数据类型 + Cocoa类型
       - NSInteger
       - NSUInteger
       - BOOL
-    - NSObject
+    - NSObject对象数据类型
       - Collection
         - NSArray
         - NSMutableArray
