@@ -18,7 +18,7 @@ A: 数据结构是以某种特定的布局方式存储数据的容器。这种�
 
 ## 二、数据类型
 
-Objective-C这门语言是C语言的严格超集，我们先来看看C里面有哪些数据类型。
+Objective-C(以下简称OC)这门语言是C语言的严格超集，我们先来看看C里面有哪些数据类型。
 
 ### C数据类型
   - 基本数据类型
@@ -28,7 +28,7 @@ Objective-C这门语言是C语言的严格超集，我们先来看看C里面有�
 
 #### 1. 基本数据类型
 
-基本数据类型（fundamental data types）也叫原始数据类型（primitive data types）。包括: `整型`、`字符型`、`浮点型`、`枚举型`, 其中枚举型在计算机内部以 int 类型存储。详见下表。
+基本数据类型（fundamental data types）也叫原始数据类型（primitive data types）。包括: `整型`、`字符型`、`浮点型`, 其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。详见下表。
 
 | 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
 | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ Objective-C这门语言是C语言的严格超集，我们先来看看C里面有�
 
 #### 2. 构造类型
 
-构造类型包括: 数组类型, 结构体类型(struct), 共用/联合体类型(union)。其中union一般在对单片机等内存比较小的设备进行编程时才使用。
+构造类型包括: `数组类型`, `结构体类型(struct)`, `共用/联合体类型(union)`。其中`union`一般在对单片机等内存比较小的设备进行编程时才使用。
 
 #### 3. 指针类型
 ```
@@ -54,13 +54,13 @@ data_type *pointer_name
 
 #### 4. 空类型
 
-空类型一般用于函数的返回值，表示不需要返回任何类型。由于void类型只是一个抽象概念，并不会存在于内存中，自然就没有字节占用。
+空类型一般用于函数的返回值，表示不需要返回任何类型。由于`void类型`只是一个抽象概念，并不会存在于内存中，自然就没有字节占用。
 
 ### OC数据类型
 
-前面提到过，Objective-C是C语言的严格超集，因为以上的数据类型也是OC的数据类型.相比于C, OC是一门面向对象语言, 如同C++一样支持用户定义类型Class。用户定义类型为Cocoa框架的诞生提供了可能。
+前面提到过，OC是C语言的严格超集，因为以上的数据类型也是OC的数据类型.相比于C, OC是一门面向对象语言, 如同C++一样支持用户定义类型Class。用户定义类型为Cocoa框架的诞生提供了可能。
 
-OC数据类型, 实际上指的是C数据类型加上Cocoa框架集合（Foundation、UIKit等）中定义的的数据类型，也即Cocoa类（泛指所有基于Objective-C运行时且派生自根类NSObject的类）。
+OC数据类型, 实际上指的是C数据类型加上Cocoa框架集合（Foundation、UIKit等）中定义的的数据类型，也即Cocoa类（泛指所有基于OC运行时且派生自根类`NSObject`的类）。
 
 Foundation框架中定义的NSObject类是iOS中最重要的数据类型，用户定义的类都需要继承自它从而获得调用iOS系统资源的能力。Foundation中还有一个重要的集合（Collection）概念，其包含了NSArray、NSSet、NSDictionarry以及各自的可变类型；此外，还有NSString、NSMutabString、NSNumber等重要的类型。以上提及的类型均继承自NSObject，是用户定义类型（class）而并非构造类型（struct），它们在被赋值或者被传入函数或者方法时，不会发生值拷贝，而是传递现有实例的引用。
 
@@ -96,54 +96,57 @@ OC数据类型 = C数据类型 + Cocoa类型
       - NSMutableString
       - NSNumber
 
-> 注：由于在OC中BOOL实际上是signed char类型的重命名，NSInteger等也大同小异，因而并没有将它们归为新的类型。
-
-从可以知道OC中`Class`与`NSObject`都是基于`Struct`, 接下来我们将`指针类型`及`构造类型`中的`结构体类型Struct`挑出来重点分析
-
 ## 三、数据类型详解
 
-Objective-C数据类型可以分为:基本数据类型、对象数据类型 和 id类型 :
+OC中可用的数据类型可以分为: `C基本数据类型`和`OC对象数据类型`两大类。接下来我们将详细分析一下之间的关联。
 
+
+以下待整理
+```
+和 id类型 :
+> 注：由于在OC中BOOL实际上是signed char类型的重命名，NSInteger等也大同小异，因而并没有将它们归为新的类型。
+从可以知道OC中`Class`与`NSObject`都是基于`Struct`, 接下来我们将`指针类型`及`构造类型`中的`结构体类型Struct`挑出来重点分析
 基本数据类型有：int、float、double和char类型。
-
 对象类型就是 类 或 协议 所声明的指针类型，例如:
-
 NSAutoreleasePool *pool ,其中，NSAutoreleasePool是一个类，NSAutoreleasePool *是它指针类型 或叫 对象类型。
-
 id类型可以表示任何类型，一般只是表示对象类型，不表示基本数据类型，所以刚才的变量可以声明 pool 也可以声明为 id pool。
 类型解释:
+```
 
 ### 1. C基本数据类型
+
+其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。
 
 #### 1.1. 整型 int
 
 - int类型代表整数，它的十六进制表示方式:OxFFED0D.<br/>
 - 在使用NSLog函数中格式化字符串使用%i表示十进制的整数，%o(字母o)表示8进制整数，%#x表示十六进制整数，它的取值范围是与设备相关的，无法一概而论。
 
+##### 1.3. 布尔 bool
+
+在计算机内部以int类型存储, 布尔类型是_Bool(别名BOOL),取值范围是1或0，其中1可以用TURE和YES表示，0可以用FALSE和NO表示。
+
+##### 1.4. 枚举类型 enum
+
+枚举类型(在计算机内部以int类型存储):如果需要定义一组相关常量，可以采用枚举类型，把这些常量定义成一个类型，例如游戏在上、下、左、右方向，可以枚举类型:enum direction{up,down,left,right}.其中，up从0开始，down是1，以此类推加1。如果不想从0开始，也可以指定初始值，如:enum direction{up=1,down,left,right}。
+
 #### 1.2. 字符型 chart
 
 - char类型代表字符类型，存放点个字符，用单引号引用起来。如:’A’,如果要表示一些特殊字符，要使用转义字符“\”。<br/>
 - NSLog函数中格式化字符串:%c。
 
-#### 1.3. 布尔 bool
-
-在计算机内部以int类型存储, 布尔类型是_Bool(别名BOOL),取值范围是1或0，其中1可以用TURE和YES表示，0可以用FALSE和NO表示。
-
-#### 1.4. 枚举类型 enum
-
-枚举类型(在计算机内部以int类型存储):如果需要定义一组相关常量，可以采用枚举类型，把这些常量定义成一个类型，例如游戏在上、下、左、右方向，可以枚举类型:enum direction{up,down,left,right}.其中，up从0开始，down是1，以此类推加1。如果不想从0开始，也可以指定初始值，如:enum direction{up=1,down,left,right}。
-
-#### 1.5. 单精度浮点型 float
+#### 1.3. 浮点型
+##### 1.3.1. 单精度浮点型 float
 
 - float类型表示代表单精度浮点数，可以在数值后面加上f或者F，例如：13.5f。float浮点数也可以用科学计数法表示，例如:1.7e4。<br/>
 - NSLog函数中格式化字符串:%f表示浮点数(会保留后面6位小数)，%e表示科学计数法，%g表示浮点数。
 
-#### 1.6. 双精度浮点型 double
+##### 1.3.2. 双精度浮点型 double
 
 - double类型代表双精度浮点数，与float数相似，占用的字节空间double类型大体上是float类型的两倍。大多数计算机是使用64位，表示double类型。<br/>
 - NSLog函数中格式化字符串，与float的%f、%e和%g相同。
 
-#### 1.7. 数据类型的专用限定词: 那些大牛专用技术型文件爱标注这些"技术类限定词"。
+#### 1.4. 数据类型的专用限定词: 那些大牛专用技术型文件爱标注这些"技术类限定词"。
 
 可以在int、float和double、char类型前面加上限定词，限定词有:long、longlong、short、unsigned和signed，这些限定词从而增强了基本类型。
 
@@ -174,9 +177,37 @@ typedef struct CGPoint
 ### 3. C指针类型
 ### 4. C空类型
 ### 5. OC基本数据类型
+
+OC的基本数据类型主要来源于C中的基本数据类型、C中的构造类型、C中的指针类型以及对象类型
+
 ### 6. OC对象数据类型
 
-## 类型转换
+- Cocoa类型
+    - C基本数据类型-变名
+      - CGFloat
+      - NSInteger
+      - NSUInteger
+      - BOOL
+    - NSObject对象数据类型
+      - Collection
+        - NSArray
+        - NSMutableArray
+        - NSSet
+        - NSMutableSet
+        - NSDictionary
+        - NSMutableDictionary
+      - NSString
+      - NSMutableString
+      - NSNumber
+
+
+/* nil、NULL、NSNull */
+/* id */
+Class
+NSObject
+
+
+## 数据类型转换
 
 有了数据类型必然有各类型数据之间的转换:
 
@@ -278,15 +309,6 @@ CGRect y;
 };
 
 typedef struct CGPoint
-
-作者：孙卓卓
-链接：https://www.jianshu.com/p/bb36b7394a3c
-来源：简书
-著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
-
-
-
-
 
 #### 指针类型
 
