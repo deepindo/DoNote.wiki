@@ -224,7 +224,26 @@ OC中的Cocoa框架类型如下，主要是在`Foundation`中，结构如下:
 ```
 可以看到NSNumber继承自NSValue, NSValue继承自NSObject; NSNumber有继承自C的各种初始化方法。
 
-
+```Objective-C
+@interface NSIndexSet : NSObject <NSCopying, NSMutableCopying, NSSecureCoding> {
+    @protected   // all instance variables are private
+    struct {
+        NSUInteger _isEmpty:1;
+        NSUInteger _hasSingleRange:1;
+        NSUInteger _cacheValid:1;
+        NSUInteger _reservedArrayBinderController:29;
+    } _indexSetFlags;
+    union {
+        struct {
+            NSRange _range;
+        } _singleRange;
+        struct {
+            void * _data;
+            void *_reserved;
+        } _multipleRanges;
+    } _internal;
+}
+```
 
 /* nil、NULL、NSNull */
 /* id */
