@@ -1,5 +1,22 @@
 
 
+```Objective-C
+   Person *p1 = [Person alloc];
+   NSObject *p2 = [p1 init];
+   NSObject *p3 = [p2 init];
+
+   NSLog(@"%@ - %p - %p", p1, p1, &p1);
+   NSLog(@"%@ - %p - %p", p2, p2, &p2);
+   NSLog(@"%@ - %p - %p", p3, p3, &p3);
+```
+
+Q: 为什么会用相同的输出，&p1，&p2, &p3的值又各不相同呢？<br/>
+A: p1，p2，p3 为同一个对象, 即 p1，p2，p3 指向同一块内存区域，%p 打印的是 p1，p2，p3的对象内存地址， &p1表示，存放p1 指针的内存地址。
+综上所述，`前两个都是打印的 存放对象的地址值，&p1打印的是 存放指针的地址值。`
+
+alloc是申请内存空间， init是指针指向，都是通过第一次alloc申请的内存地址，在堆区，所以相同，而init对应指针是不同的，存在栈区的不同位置，所以才会出现上面的现象。
+
+
 ![](https://github.com/deepindo/DoNote/blob/main/resources/memory.jpg)
 
 <pre class="prettyprint"><code class=" hljs cpp"><span class="hljs-number">1</span>、栈创建&#xff0c;只要栈的剩余空间大于<span class="hljs-built_in">stack</span> 对象申请创建的空间&#xff0c;操作系统就会为程序提供这段内存空间&#xff0c;否则将报异常提示栈溢出。
