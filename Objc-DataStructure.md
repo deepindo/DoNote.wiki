@@ -100,6 +100,91 @@ OC数据类型 = C数据类型 + Cocoa类型
 
 OC中可用的数据类型可以分为: `C基本数据类型`和`OC对象数据类型`两大类。接下来我们将详细分析一下之间的关联。
 
+```Objective-C
+
+
+typedef signed char           int8_t;
+typedef short                   int16_t;
+typedef int                     int32_t;
+typedef long long               int64_t;
+
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned long long uint64_t;
+
+typedef unsigned int    u_int;
+
+#ifdef __LP64__
+typedef long unsigned int uintmax_t;
+#else
+typedef long long unsigned int uintmax_t;
+
+typedef unsigned char                   UInt8;
+typedef signed char                     SInt8;
+typedef unsigned short                  UInt16;
+typedef signed short                    SInt16;
+
+#if __LP64__
+typedef unsigned int                    UInt32;
+typedef signed int                      SInt32;
+#else
+typedef unsigned long                   UInt32;
+typedef signed long                     SInt32;
+#endif
+
+#if __LP64__ || 0 || NS_BUILD_32_LIKE_64
+typedef long NSInteger;
+typedef unsigned long NSUInteger;
+#else
+typedef int NSInteger;
+typedef unsigned int NSUInteger;
+#endif
+
+typedef unsigned char                   Boolean;
+
+#if defined(__x86_64__) && !defined(KERNEL)
+typedef unsigned int    boolean_t;
+#else
+typedef int             boolean_t;
+#endif
+
+typedef float               Float32;
+typedef double              Float64;
+
+/* Definition of `CGFLOAT_TYPE', `CGFLOAT_IS_DOUBLE', `CGFLOAT_MIN', and
+   `CGFLOAT_MAX'. */
+
+#if defined(__LP64__) && __LP64__
+# define CGFLOAT_TYPE double
+# define CGFLOAT_IS_DOUBLE 1
+# define CGFLOAT_MIN DBL_MIN
+# define CGFLOAT_MAX DBL_MAX
+#else
+# define CGFLOAT_TYPE float
+# define CGFLOAT_IS_DOUBLE 0
+# define CGFLOAT_MIN FLT_MIN
+# define CGFLOAT_MAX FLT_MAX
+#endif
+
+/* Definition of the `CGFloat' type and `CGFLOAT_DEFINED'. */
+
+typedef CGFLOAT_TYPE CGFloat;
+
+#if __FLT_EVAL_METHOD__ == 0
+    typedef float float_t;
+    typedef double double_t;
+#elif __FLT_EVAL_METHOD__ == 1
+    typedef double float_t;
+    typedef double double_t;
+#elif __FLT_EVAL_METHOD__ == 2 || __FLT_EVAL_METHOD__ == -1
+    typedef long double float_t;
+    typedef long double double_t;
+#else /* __FLT_EVAL_METHOD__ */
+#   error "Unsupported value of __FLT_EVAL_METHOD__."
+#endif /* __FLT_EVAL_METHOD__ */
+
+```
 
 以下待整理
 ```
