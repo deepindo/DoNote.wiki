@@ -36,9 +36,12 @@ Objective-C(以下简称OC)这门语言是C语言的严格超集，我们先来�
 | int | 2byte | 4byte | 4byte | 
 | float | 4byte | 4byte | 4byte | 
 | double | 8byte | 8byte | 8byte | 
+| long | 4byte | 4byte | 8byte | 
+
+| 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
+| :--- | :--- | :--- | :--- |
 | short int | 2byte | 2byte | 2byte | 
 | unsigned int | 2byte | 4byte | 4byte | 
-| long | 4byte | 4byte | 8byte | 
 | unsigned long | 4byte | 4byte | 8byte | 
 | long long | 8byte | 8byte | 8byte | 
 
