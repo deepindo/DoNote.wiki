@@ -68,6 +68,7 @@ OC中Cocoa的数据类型是基于NSObject这个“万物之源”的，其实�
   - bool(布尔类型)
   - enum(枚举型)
 
+在计算机的对应不同的编译器存储字节如下:
 | 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
 | :--- | :--- | :--- | :--- |
 | char | 1byte | 1byte | 1byte | 
@@ -76,8 +77,6 @@ OC中Cocoa的数据类型是基于NSObject这个“万物之源”的，其实�
 | double | 8byte | 8byte | 8byte | 
 | bool | 8byte | 8byte | 8byte | 
 | long | 4byte | 4byte | 8byte | 
-
-其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。
 
 #### 1.1. 字符型 chart
 
