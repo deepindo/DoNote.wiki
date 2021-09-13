@@ -1,7 +1,14 @@
+> 关于Xcode，作为苹果开发者，大家都不陌生，它是苹果公司唯一使用的IDE。
 
-GCC
+对于Xcode，我们就不得不提一下它的编译器, 它也经历过变迁。
 
+## GCC
+
+## [LLVM](https://baike.baidu.com/item/LLVM/3598690?fr=aladdin)
+
+## 
 LLVM/Clang
+[LLVM Compiler](https://developer.apple.com/library/archive/documentation/CompilerTools/Conceptual/LLVMCompilerOverview/)
 
     二进制 -> 汇编 -> C/C++ -> OC
 
