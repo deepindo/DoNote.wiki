@@ -1,4 +1,4 @@
-> 我们将从“数据结构”和“数据类型”两个角度来分析
+> 了解一门语言，往底层挖，不得不提`数据结构`，这里我们将从“数据结构”和“数据类型”两个角度来分析OC这门语言的数据结构。
 
 ## 一、数据结构
 
@@ -16,45 +16,139 @@ A: 数据结构是以某种特定的布局方式存储数据的容器。这种�
 1. **散列表** - Hash哈希表
 1. **树** - Tree (字典树:这是一种高效的树形结构)
 
+以上这些似乎更加笼统和全局，接下来，我们从日常接触较多的`数据类型`角度来详细分析一下。
+
 ## 二、数据类型
 
-Objective-C(以下简称OC)这门语言是C语言的严格超集，相比于C, OC是一门面向对象语言, 如同C++一样支持用户定义类型Class。用户定义类型为Cocoa框架的诞生提供了可能。
-
-OC数据类型, 实际上指的是C数据类型加上Cocoa框架集合（Foundation、UIKit等）中定义的的数据类型，也即Cocoa类（泛指所有基于OC运行时且派生自根类`NSObject`的类）。
-
-Foundation框架中定义的NSObject类是iOS中最重要的数据类型，用户定义的类都需要继承自它从而获得调用iOS系统资源的能力。Foundation中还有一个重要的集合（Collection）概念，其包含了NSArray、NSSet、NSDictionarry以及各自的可变类型；此外，还有NSString、NSMutabString、NSNumber等重要的类型。以上提及的类型均继承自NSObject，是用户定义类型（class）而并非构造类型（struct），它们在被赋值或者被传入函数或者方法时，不会发生值拷贝，而是传递现有实例的引用。
-
+Objective-C(以下简称OC)这门语言是C语言的严格超集，相比于C, OC是一门面向对象语言, 如同C++一样支持用户定义类型Class。用户定义类型为Cocoa框架的诞生提供了可能。OC数据类型, 实际上指的是C数据类型加上Cocoa框架集合（Foundation、UIKit等）中定义的的数据类型，也即Cocoa类（泛指所有基于OC运行时且派生自根类`NSObject`的类）。
+OC中可以使用的数据类型可以用下面的公式来表示:
 ```
 OC数据类型 = C数据类型 + Cocoa类型
 ```
 
+那么我们可以列出OC数据类型的大体层次结构如下:
 - OC数据类型
   - C数据类型
     - 基本数据类型
-      - 整型
-      - 字符型
-      - 浮点型
-      - 枚举型
-    - 构造类型
-    - 指针类型
-    - 空类型
+      - int(字符型)
+      - char(整型)
+      - float\double(浮点型)
+      - bool(布尔类型)
+      - enum(枚举型)
+    - struct\union(构造类型)
+    - pointer(指针类型)
+    - void(空类型)
   - Cocoa类型
-    - C基本数据类型-变名
+    - OC基本数据类型
       - CGFloat
       - NSInteger
       - NSUInteger
       - BOOL
-    - NSObject对象数据类型
-      - Collection
-        - NSArray
-        - NSMutableArray
-        - NSSet
-        - NSMutableSet
-        - NSDictionary
-        - NSMutableDictionary
-      - NSString
-      - NSMutableString
+    - NSObject对象数据类型(列举出几种)
+      - NSData
       - NSNumber
+      - NSArray - NSMutableArray
+      - NSSet - NSMutableSet
+      - NSDictionary - NSMutableDictionary
+      - NSString - NSMutableString
+      - ...
+
+## 三、数据类型详解
+
+OC中Cocoa的数据类型是基于NSObject这个“万物之源”的，其实内部是基于struct结构体(这个将在后续分析)，而结构体是C的数据类型，本身OC本身可以使用C中的数据类型，那么我们势必要从源头先分析C中的数据类型。
+
+### 1. C基本数据类型
+
+基本数据类型（fundamental data types）也叫原始数据类型（primitive data types）。
+
+- 基本数据类型
+  - int(字符型)
+  - char(整型)
+  - float\double(浮点型)
+  - bool(布尔类型)
+  - enum(枚举型)
+
+| 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
+| :--- | :--- | :--- | :--- |
+| char | 1byte | 1byte | 1byte | 
+| int | 2byte | 4byte | 4byte | 
+| float | 4byte | 4byte | 4byte | 
+| double | 8byte | 8byte | 8byte | 
+| bool | 8byte | 8byte | 8byte | 
+| long | 4byte | 4byte | 8byte | 
+
+其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。
+
+#### 1.1. 字符型 chart
+
+- char类型代表字符类型，存放点个字符，用单引号引用起来。如:’A’,如果要表示一些特殊字符，要使用转义字符“\”。<br/>
+- NSLog函数中格式化字符串:%c。
+
+#### 1.2. 整型 int
+
+- int类型代表整数，它的十六进制表示方式:OxFFED0D.<br/>
+- 在使用NSLog函数中格式化字符串使用%i表示十进制的整数，%o(字母o)表示8进制整数，%#x表示十六进制整数，它的取值范围是与设备相关的，无法一概而论。
+
+#### 1.3. 浮点型
+##### 1.3.1. 单精度浮点型 float
+
+- float类型表示代表单精度浮点数，可以在数值后面加上f或者F，例如：13.5f。float浮点数也可以用科学计数法表示，例如:1.7e4。<br/>
+- NSLog函数中格式化字符串:%f表示浮点数(会保留后面6位小数)，%e表示科学计数法，%g表示浮点数。
+
+##### 1.3.2. 双精度浮点型 double
+
+- double类型代表双精度浮点数，与float数相似，占用的字节空间double类型大体上是float类型的两倍。大多数计算机是使用64位，表示double类型。<br/>
+- NSLog函数中格式化字符串，与float的%f、%e和%g相同。
+
+#### 1.4. 布尔 bool
+
+在计算机内部以int类型存储, 布尔类型是_Bool(别名BOOL),取值范围是1或0，其中1可以用TURE和YES表示，0可以用FALSE和NO表示。
+
+#### 1.5. 枚举类型 enum
+
+枚举类型(在计算机内部以int类型存储):如果需要定义一组相关常量，可以采用枚举类型，把这些常量定义成一个类型，例如游戏在上、下、左、右方向，可以枚举类型:enum direction{up,down,left,right}.其中，up从0开始，down是1，以此类推加1。如果不想从0开始，也可以指定初始值，如:enum direction{up=1,down,left,right}。
+
+#### 1.6. 数据类型的专用限定词: 那些大牛专用技术型文件爱标注这些"技术类限定词"。
+
+可以在int、float和double、char类型前面加上限定词，限定词有:long、longlong、short、unsigned和signed，这些限定词从而增强了基本类型。
+
+- long int:在大部分计算机中代表32位整数，在整数后面加L(或l)表示，如:long int numberOfPoints = 1310L.NSLog函数中格式化字符串使用%li表示。<br/>
+- long long int:可以指定更加宽泛的整数类型，保证变量至少64位宽度。NSLog函数中格式化字符串使用%lli表示。<br/>
+- long double:可以指定更为宽泛的double类型，要显示这个可以在尾部使用L(大小写)表示，1.23+7L.NSLog函数中格式化字符串使用%Lf、%Le和%Lg表示。<br/>
+- short int:用来指定存放相对小得整数，一般式占用int类型的一半。大部分计算机是16位。<br/>
+- unsigned int(无符号整数):告诉编译器只是接受整数，在数值之后存放字母u(或U)表示，例如:0x00ffU;在编写整数的时候，可以将字母u(或U)和l(或L)组合起来，例如:100UL.<br/>
+- signed char(char在计算机中存的也是整数，所以有符号和无符号之分。)：代表的字符和编译器有关，一般也作为无符号整数使用。<br/>
+
+| 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
+| :--- | :--- | :--- | :--- |
+| short int | 2byte | 2byte | 2byte | 
+| unsigned int | 2byte | 4byte | 4byte | 
+| unsigned long | 4byte | 4byte | 8byte | 
+| long long | 8byte | 8byte | 8byte | 
+
+> 考虑到在计算机中的存储形式，C语言的基本数据类型其实可以总结为: `字符型`、`整型`、`浮点型`, 其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。
+
+### 2. 构造类型
+
+构造类型包括: `数组类型`, `结构体类型(struct)`, `共用/联合体类型(union)`。其中`union`一般在对单片机等内存比较小的设备进行编程时才使用。
+
+### 3. 指针类型
+```
+data_type *pointer_name
+```
+由于指针在实质上是一个内存地址，内存地址的长度跟CPU的寻址有关(与data_type无关), 所以在32位系统上, 指针占据4个字节；在64位系统上，指针占据8个字节.
+
+### 4. 空类型
+
+空类型一般用于函数的返回值，表示不需要返回任何类型。由于`void类型`只是一个抽象概念，并不会存在于内存中，自然就没有字节占用。
+
+
+### OC数据类型
+
+Foundation框架中定义的NSObject类是iOS中最重要的数据类型，用户定义的类都需要继承自它从而获得调用iOS系统资源的能力。Foundation中还有一个重要的集合（Collection）概念，其包含了NSArray、NSSet、NSDictionarry以及各自的可变类型；此外，还有NSString、NSMutabString、NSNumber等重要的类型。以上提及的类型均继承自NSObject，是用户定义类型（class）而并非构造类型（struct），它们在被赋值或者被传入函数或者方法时，不会发生值拷贝，而是传递现有实例的引用。
+
+
+
 
 
 我们先来看看C里面有哪些数据类型。
@@ -64,45 +158,7 @@ OC数据类型 = C数据类型 + Cocoa类型
   - 指针类型
   - 空类型
 
-#### 1. 基本数据类型
 
-基本数据类型（fundamental data types）也叫原始数据类型（primitive data types）。包括: `整型`、`字符型`、`浮点型`, 其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。详见下表。
-
-| 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
-| :--- | :--- | :--- | :--- |
-| char | 1byte | 1byte | 1byte | 
-| int | 2byte | 4byte | 4byte | 
-| float | 4byte | 4byte | 4byte | 
-| double | 8byte | 8byte | 8byte | 
-| long | 4byte | 4byte | 8byte | 
-
-| 数据类型 | 16位编译器 | 32位编译器 | 64位编译器 |
-| :--- | :--- | :--- | :--- |
-| short int | 2byte | 2byte | 2byte | 
-| unsigned int | 2byte | 4byte | 4byte | 
-| unsigned long | 4byte | 4byte | 8byte | 
-| long long | 8byte | 8byte | 8byte | 
-
-#### 2. 构造类型
-
-构造类型包括: `数组类型`, `结构体类型(struct)`, `共用/联合体类型(union)`。其中`union`一般在对单片机等内存比较小的设备进行编程时才使用。
-
-#### 3. 指针类型
-```
-data_type *pointer_name
-```
-由于指针在实质上是一个内存地址，内存地址的长度跟CPU的寻址有关(与data_type无关), 所以在32位系统上, 指针占据4个字节；在64位系统上，指针占据8个字节.
-
-#### 4. 空类型
-
-空类型一般用于函数的返回值，表示不需要返回任何类型。由于`void类型`只是一个抽象概念，并不会存在于内存中，自然就没有字节占用。
-
-
-### OC数据类型
-
-
-
-## 三、数据类型详解
 
 在`boolean.h`文件中，我们可以看到
 ```Objective-C
@@ -238,47 +294,7 @@ id类型可以表示任何类型，一般只是表示对象类型，不表示基
 
 ### 1. C基本数据类型
 
-其中`枚举型`还有`布尔类型`在计算机内部以`int`类型存储; 而`float`与`double`都属于`浮点型`。
 
-#### 1.1. 整型 int
-
-- int类型代表整数，它的十六进制表示方式:OxFFED0D.<br/>
-- 在使用NSLog函数中格式化字符串使用%i表示十进制的整数，%o(字母o)表示8进制整数，%#x表示十六进制整数，它的取值范围是与设备相关的，无法一概而论。
-
-##### 1.1.1. 布尔 bool
-
-在计算机内部以int类型存储, 布尔类型是_Bool(别名BOOL),取值范围是1或0，其中1可以用TURE和YES表示，0可以用FALSE和NO表示。
-
-##### 1.1.2. 枚举类型 enum
-
-枚举类型(在计算机内部以int类型存储):如果需要定义一组相关常量，可以采用枚举类型，把这些常量定义成一个类型，例如游戏在上、下、左、右方向，可以枚举类型:enum direction{up,down,left,right}.其中，up从0开始，down是1，以此类推加1。如果不想从0开始，也可以指定初始值，如:enum direction{up=1,down,left,right}。
-
-#### 1.2. 字符型 chart
-
-- char类型代表字符类型，存放点个字符，用单引号引用起来。如:’A’,如果要表示一些特殊字符，要使用转义字符“\”。<br/>
-- NSLog函数中格式化字符串:%c。
-
-#### 1.3. 浮点型
-##### 1.3.1. 单精度浮点型 float
-
-- float类型表示代表单精度浮点数，可以在数值后面加上f或者F，例如：13.5f。float浮点数也可以用科学计数法表示，例如:1.7e4。<br/>
-- NSLog函数中格式化字符串:%f表示浮点数(会保留后面6位小数)，%e表示科学计数法，%g表示浮点数。
-
-##### 1.3.2. 双精度浮点型 double
-
-- double类型代表双精度浮点数，与float数相似，占用的字节空间double类型大体上是float类型的两倍。大多数计算机是使用64位，表示double类型。<br/>
-- NSLog函数中格式化字符串，与float的%f、%e和%g相同。
-
-#### 1.4. 数据类型的专用限定词: 那些大牛专用技术型文件爱标注这些"技术类限定词"。
-
-可以在int、float和double、char类型前面加上限定词，限定词有:long、longlong、short、unsigned和signed，这些限定词从而增强了基本类型。
-
-- long int:在大部分计算机中代表32位整数，在整数后面加L(或l)表示，如:long int numberOfPoints = 1310L.NSLog函数中格式化字符串使用%li表示。<br/>
-- long long int:可以指定更加宽泛的整数类型，保证变量至少64位宽度。NSLog函数中格式化字符串使用%lli表示。<br/>
-- long double:可以指定更为宽泛的double类型，要显示这个可以在尾部使用L(大小写)表示，1.23+7L.NSLog函数中格式化字符串使用%Lf、%Le和%Lg表示。<br/>
-- short int:用来指定存放相对小得整数，一般式占用int类型的一半。大部分计算机是16位。<br/>
-- unsigned int(无符号整数):告诉编译器只是接受整数，在数值之后存放字母u(或U)表示，例如:0x00ffU;在编写整数的时候，可以将字母u(或U)和l(或L)组合起来，例如:100UL.<br/>
-- signed char(char在计算机中存的也是整数，所以有符号和无符号之分。)：代表的字符和编译器有关，一般也作为无符号整数使用。<br/>
 
 ### 2. C构造类型
 
