@@ -1,14 +1,17 @@
+> 要了解Objective-C(以下简称OC)中的修饰符，建议先搞清楚OC中的数据结构，可以参考这篇文章[Objc-DataStructure](https://github.com/deepindo/DoNote/wiki/Objc-DataStructure)
+
 OC中的主要属性修饰符包含：
 
-copy
-assign
-retain
-strong
-weak
-readwrite
-readonly
-nonatomic
-atomic
+1. copy
+1. assign
+1. retain
+1. strong
+1. weak
+1. readwrite
+1. readonly
+1. nonatomic
+1. atomic
+
 其中在MRC模式中使用的是assign和retain，在ARC中使用的是assign、strong和weak
 
 ## 属性修饰符详述
