@@ -18,8 +18,46 @@ A: 数据结构是以某种特定的布局方式存储数据的容器。这种�
 
 ## 二、数据类型
 
-Objective-C(以下简称OC)这门语言是C语言的严格超集，我们先来看看C里面有哪些数据类型。
+Objective-C(以下简称OC)这门语言是C语言的严格超集，相比于C, OC是一门面向对象语言, 如同C++一样支持用户定义类型Class。用户定义类型为Cocoa框架的诞生提供了可能。
 
+OC数据类型, 实际上指的是C数据类型加上Cocoa框架集合（Foundation、UIKit等）中定义的的数据类型，也即Cocoa类（泛指所有基于OC运行时且派生自根类`NSObject`的类）。
+
+Foundation框架中定义的NSObject类是iOS中最重要的数据类型，用户定义的类都需要继承自它从而获得调用iOS系统资源的能力。Foundation中还有一个重要的集合（Collection）概念，其包含了NSArray、NSSet、NSDictionarry以及各自的可变类型；此外，还有NSString、NSMutabString、NSNumber等重要的类型。以上提及的类型均继承自NSObject，是用户定义类型（class）而并非构造类型（struct），它们在被赋值或者被传入函数或者方法时，不会发生值拷贝，而是传递现有实例的引用。
+
+```
+OC数据类型 = C数据类型 + Cocoa类型
+```
+
+- OC数据类型
+  - C数据类型
+    - 基本数据类型
+      - 整型
+      - 字符型
+      - 浮点型
+      - 枚举型
+    - 构造类型
+    - 指针类型
+    - 空类型
+  - Cocoa类型
+    - C基本数据类型-变名
+      - CGFloat
+      - NSInteger
+      - NSUInteger
+      - BOOL
+    - NSObject对象数据类型
+      - Collection
+        - NSArray
+        - NSMutableArray
+        - NSSet
+        - NSMutableSet
+        - NSDictionary
+        - NSMutableDictionary
+      - NSString
+      - NSMutableString
+      - NSNumber
+
+
+我们先来看看C里面有哪些数据类型。
 ### C数据类型
   - 基本数据类型
   - 构造类型
@@ -59,47 +97,42 @@ data_type *pointer_name
 
 空类型一般用于函数的返回值，表示不需要返回任何类型。由于`void类型`只是一个抽象概念，并不会存在于内存中，自然就没有字节占用。
 
+
 ### OC数据类型
 
-前面提到过，OC是C语言的严格超集，因为以上的数据类型也是OC的数据类型.相比于C, OC是一门面向对象语言, 如同C++一样支持用户定义类型Class。用户定义类型为Cocoa框架的诞生提供了可能。
 
-OC数据类型, 实际上指的是C数据类型加上Cocoa框架集合（Foundation、UIKit等）中定义的的数据类型，也即Cocoa类（泛指所有基于OC运行时且派生自根类`NSObject`的类）。
-
-Foundation框架中定义的NSObject类是iOS中最重要的数据类型，用户定义的类都需要继承自它从而获得调用iOS系统资源的能力。Foundation中还有一个重要的集合（Collection）概念，其包含了NSArray、NSSet、NSDictionarry以及各自的可变类型；此外，还有NSString、NSMutabString、NSNumber等重要的类型。以上提及的类型均继承自NSObject，是用户定义类型（class）而并非构造类型（struct），它们在被赋值或者被传入函数或者方法时，不会发生值拷贝，而是传递现有实例的引用。
-
-```
-OC数据类型 = C数据类型 + Cocoa类型
-```
-
-- OC数据类型
-  - C数据类型
-    - 基本数据类型
-      - 整型
-      - 字符型
-      - 浮点型
-      - 枚举型
-    - 构造类型
-    - 指针类型
-    - 空类型
-  - Cocoa类型
-    - C基本数据类型-变名
-      - CGFloat
-      - NSInteger
-      - NSUInteger
-      - BOOL
-    - NSObject对象数据类型
-      - Collection
-        - NSArray
-        - NSMutableArray
-        - NSSet
-        - NSMutableSet
-        - NSDictionary
-        - NSMutableDictionary
-      - NSString
-      - NSMutableString
-      - NSNumber
 
 ## 三、数据类型详解
+
+在`boolean.h`文件中，我们可以看到
+```Objective-C
+#if defined(__x86_64__) && !defined(KERNEL)
+typedef unsigned int    boolean_t;
+#else
+typedef int             boolean_t;
+#endif
+```
+
+```Objective-C
+/// Type to represent a boolean value.
+#if (TARGET_OS_IPHONE && __LP64__)  ||  TARGET_OS_WATCH
+#define OBJC_BOOL_IS_BOOL 1
+typedef bool BOOL;
+#else
+#define OBJC_BOOL_IS_CHAR 1
+typedef signed char BOOL; 
+// BOOL is explicitly signed so @encode(BOOL) == "c" rather than "C" 
+// even if -funsigned-char is used.
+#endif
+
+#if __has_feature(objc_bool)
+#define YES __objc_yes
+#define NO  __objc_no
+#else
+#define YES ((BOOL)1)
+#define NO  ((BOOL)0)
+#endif
+```
 
 ![](https://github.com/deepindo/DoNote/blob/main/resources/NSObjectTree-DataType.png)
 
