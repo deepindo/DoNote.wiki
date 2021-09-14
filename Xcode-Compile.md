@@ -87,5 +87,5 @@ Xcode 在编译 iOS 项目的时候，使用的正是 LLVM，其实我们在编�
 ```
 
 ## 参考链接
-https://www.jianshu.com/p/14612abdeb26<br/>
-
+[xcode编译过程](https://www.jianshu.com/p/14612abdeb26)<br/>
+[Build 过程](https://objccn.io/issue-6-1/)<br/>
