@@ -143,9 +143,22 @@ Xcode 在编译 iOS 项目的时候，使用的正是 LLVM，其实我们在编�
 - Swift Compiler：Swift 文件的编译方式，使用 Swift 编译器。
 - ….
 
+## 定制Build Phases
+至此，如果不考虑默认设置的话，你已经可以完全掌握了上面介绍的 build phases。例如，你可以在 build phases 中添加运行自定义脚本，就像CocoaPods使用的一样，来做额外的工作。当然也可以添加一些资源的拷贝任务，当你需要将某些确定的资源拷贝到指定的 target 目录中，这非常有用。
+
+另外定制 build phases 有一个非常好用的功能：添加带有水印（包括版本号和 commit hash）的 app icon -- 只需要在 build phase 中添加一个 "Run Script"，并用下面的命令来获取版本号和 commit hash：
+```Objective-C
+version=`/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "${INFOPLIST_FILE}"`
+commit=`git rev-parse --short HEAD`
+```
+然后使用 ImageMagick 来修改 app icon。这里有一个[完整的示例](https://github.com/krzysztofzablocki/IconOverlaying)，可以参考。
+
+如果你希望自己或者别人编写的代码看起来比较简洁点，可以添加一个 "Run Script"：如果一个源文件超过指定行数，就发出警告。如下代码所示，设置的行数为 200。
+```Objective-C
+find "${SRCROOT}" \( -name "*.h" -or -name "*.m" \) -print0 | xargs -0 wc -l | awk '$1 > 200 && $2 != "total" { print $2 ":1: warning: file more than 200 lines" }'
+```
 
 > 以上我主要将各篇文章中涉及iOS相关的加以融合，简单的做了分析介绍，更详细具体的可以参考各个参考链接中的文章，做更深层次的了解。
-
 
 ## 参考链接
 [xcode编译过程](https://www.jianshu.com/p/14612abdeb26)<br/>
