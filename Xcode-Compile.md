@@ -54,7 +54,25 @@ Clang是LLVM的一个前端，它的作用是针对C语言家族的语言进行�
 
 Xcode 在编译 iOS 项目的时候，使用的正是 LLVM，其实我们在编写代码以及调试的时候也在使用 LLVM 提供的功能。例如代码高亮（clang）、实时代码检查（clang）、代码提示（clang）、debug 断点调试（LLDB）。这些都是 LLVM 前端提供的功能，而对于后端来说，我们接触到的就是关于 arm64、armv7、armv7s 这些 CPU 架构了，记得之前还有 32 位架构处理器的时候，设定指定的编译的目标 CPU 架构就是一个比较痛苦的过程。
 
-下面来简单的讲讲整个 iOS 项目的编译过程，其中可能会有一些疑问，先保留着，后面会详细解释：
+下面来简单的讲讲整个 iOS 项目的编译过程:
+- **预处理**
+  - 符号化 (Tokenization)
+  - 宏定义的展开
+  - #include 的展开
+- **语法和语义分析**
+  - 将符号化后的内容转化为一棵解析树 (parse tree)
+  - 解析树做语义分析
+  - 输出一棵抽象语法树（Abstract Syntax Tree* (AST)）
+- **生成代码和优化**
+  - 将 AST 转换为更低级的中间码 (LLVM IR)
+  - 对生成的中间码做优化
+  - 生成特定目标代码
+  - 输出汇编代码
+- **汇编器**
+  - 将汇编代码转换为目标对象文件。
+- **链接器**
+  - 将多个目标对象文件合并为一个可执行文件 (或者一个动态库)
+
 
 > 我们的项目是一个 target，一个编译目标，它拥有自己的文件和编译规则，在我们的项目中可以存在多个子项目，这在编译的时候就导致了使用了 Cocoapods 或者拥有多个 target 的项目会先编译依赖库。这些库都和我们的项目编译流程一致。Cocoapods 的原理解释将在文章后面一部分进行解释。
 
@@ -126,6 +144,8 @@ Xcode 在编译 iOS 项目的时候，使用的正是 LLVM，其实我们在编�
 - ….
 
 
+以上我主要将各篇文章中涉及iOS相关的加以融合，简单的做了分析介绍，更详细具体的可以参考各个参考链接中的文章，做更深层次的了解。
+
 ```
 
 从32位到64位的变化
@@ -142,3 +162,9 @@ Xcode 在编译 iOS 项目的时候，使用的正是 LLVM，其实我们在编�
 ## 参考链接
 [xcode编译过程](https://www.jianshu.com/p/14612abdeb26)<br/>
 [Build 过程](https://objccn.io/issue-6-1/)<br/>
+[Swift Compiler](https://swift.org/swift-compiler/#compiler-architecture)<br/>
+[Mach-O 可执行文件](https://objccn.io/issue-6-3/)<br/>
+[编译器](https://objccn.io/issue-6-2/)<br/>
+
+https://swift.org/swift-compiler/#compiler-architecture
+
