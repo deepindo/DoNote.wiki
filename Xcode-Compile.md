@@ -31,7 +31,7 @@ LLVM 命名最早源自于底层虚拟机（Low Level Virtual Machine）的缩�
 
 对于普通的开发人员来说，LLVM计划提供了越来越多的可以使用、编译器以外的其他工具。例如代码静态检查工具`LLVM/Clang Static Analyzer`，是一个 `Clang` 的子项目，能够使用同样的 Makefile 生成 HTML 格式的分析报告。<br/>
 
-LVVM 的作者写了一篇关于什么是LLVM的文章，详细的描述了LLVM的使用的技术点:[LLVM](http://www.aosabook.org/en/llvm.html)。
+LVVM 的作者Chris Lattner写了一篇关于什么是LLVM的文章，详细的描述了LLVM的使用的技术点:[**LLVM**](http://www.aosabook.org/en/llvm.html)。
 
 简单的说，LLVM 是一个项目，其作用就是提供一个广泛的工具，可以将任何高级语言的代码编译为任何架构的 CPU 都可以运行的机器代码。它将整个编译过程分类了三个模块：前端、公用优化器、后端。（这里不要去思考任何关于 web 前端和 service 后端的概念。）
 
