@@ -10,10 +10,10 @@
   - 修饰符
   - 内存泄漏
   - 内存溢出
+  - 内存对齐
 - 管理内存
   - @autoreleasepool
   - 
-
 
 https://www.jianshu.com/p/f01c5c2457e5
 
@@ -22,6 +22,27 @@ https://segmentfault.com/q/1010000000520778
 https://blog.sunnyxx.com/2014/10/15/behind-autorelease/
 
 https://zhuanlan.zhihu.com/p/338988149
+
+
+## 内存对齐
+
+https://baijiahao.baidu.com/s?id=1642400273667910278&wfr=spider&for=pc
+
+https://blog.csdn.net/welbell_uplooking/article/details/83416697
+
+https://zhuanlan.zhihu.com/p/49930990
+
+https://juejin.cn/post/6971659950741258254
+
+https://juejin.cn/post/6970173271455039502
+
+https://juejin.cn/post/6971718042560495629
+
+http://c.biancheng.net/c/140/
+
+http://c.biancheng.net/view/2031.html
+
+
 
 ```Objective-C
    Person *p1 = [Person alloc];
