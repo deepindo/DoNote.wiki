@@ -37,8 +37,8 @@ OC数据类型 = C数据类型 + Cocoa类型
 - OC数据类型
   - C数据类型
     - 基本数据类型
-      - int(字符型)
-      - char(整型)
+      - int(整型)
+      - char(字符型)
       - float\double(浮点型)
       - bool(布尔类型)
       - enum(枚举型)
