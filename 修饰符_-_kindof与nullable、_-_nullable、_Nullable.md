@@ -21,6 +21,11 @@ non-underscored方式比underscored方式有很明显的优势，但是即便如
 为了更加高效的工作和代码的简洁，我们需要用到一种苹果称之为audited regions的方法
 
 
+安全起见，这种方式会有一些异常
+
+1.typedef类型不会被当做nonnull处理，即使在audited regions内
+2.很多复杂的指针，譬如id *必须明确标注，例如要制定一个非空的指针可以被空对象引用，要这样写_Nullable id * _Nonnull
+3.特定类型 NSError ** 经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
 
 ————————————————
