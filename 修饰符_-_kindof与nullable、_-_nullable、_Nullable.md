@@ -12,6 +12,29 @@ iOS9新特性之_ _kindof
 
 为了解决这个问题，苹果在 Xcode 6.3 引入了一个 Objective-C 的新特性： Nullability Annotations ，这一新特性的核心是两个新的类型修饰： __nullable 和 __nonnull 。从字面上我们可知， __nullable 表示对象可以是 NULL 或 nil，而 __nonnull 表示对象不应该为空。当我们不遵循这一规则时，编译器就会给出警告。在 Xcode 7 中，为了避免与第三方库潜在的冲突，苹果把 __nonnull/__nullable改成 _Nonnull/_Nullable 。再加上苹果同样支持了没有下划线的写法 nonnull/nullable ，于是就造成现在有三种写法这样混乱的局面。但是这三种写法本质上都是互通的，只是放的位置不同，举例如下：
 
+
+方法返回值修饰符
+```Objective-C
+- (nullable instancetype)initWithCoder:(NSCoder *)aDecoder NS_DESIGNATED_INITIALIZER;
+```
+
+方法参数修饰符
+```Objective-C
+- (void)showEmptyViewWithText:(nullable NSString *)text
+                   detailText:(nullable NSString *)detailText
+                  buttonTitle:(nullable NSString *)buttonTitle
+                 buttonAction:(nullable SEL)action;
+```
+
+声明属性修饰符
+
+```Objective-C
+@property(nullable, nonatomic, strong, readonly) UIView *titleView;
+@property(nullable, nonatomic, strong) UIView *emptyView;
+@property(nonatomic, assign, readonly, getter = isEmptyViewShowing) BOOL emptyViewShowing;
+```
+
+
 ### 2. nonnull & _Nonnull & _ _nonnull
 
 ### 3. nullable & _Nullable & _ _nullable
