@@ -1,3 +1,4 @@
+## 1、nullable、nonnull
 
 > 在 Swift 中，我们会使用 ? 和 ! 去显式声明一个对象或者方法的参数是 optional 还是 non-optional ，而在 Objective-C 中则没有这一区分，这样就会带来一个问题：在 Swift 与Objective-C 混编时，Swift 编译器并不知道一个 Objective-C 对象或者一个方法的参数到底是 optional 还是 non-optional ，因此这种情况下编译器会隐式地都当成是 non-optional 来处理，这显然是不太好的。
 
@@ -8,7 +9,7 @@ nullable & _Nullable & _ _nullable
 nonnull & _Nonnull & _ _nonnull
 
 
-### 1. 声明属性修饰符
+### 1.1 声明属性修饰符
 
 ```Objective-C
 @property (nullable, nonatomic, copy) NSString *string01;
@@ -24,7 +25,7 @@ nonnull & _Nonnull & _ _nonnull
 //@property(nonatomic, assign, readonly, getter = isEmptyViewShowing) BOOL emptyViewShowing;
 ```
 
-### 2. 方法返回值修饰符
+### 1.2. 方法返回值修饰符
 
 ```Objective-C
 - (nullable NSString *)function01;
@@ -38,7 +39,7 @@ nonnull & _Nonnull & _ _nonnull
 //- (nullable instancetype)initWithCoder:(NSCoder *)aDecoder NS_DESIGNATED_INITIALIZER;
 ```
 
-### 3. 方法参数修饰符
+### 1.3. 方法参数修饰符
 
 ```Objective-C
 - (void)addTitle:(nullable NSString *)title image:(NSString * _Nullable)img content:(NSString *__nullable)content;
@@ -49,8 +50,6 @@ nonnull & _Nonnull & _ _nonnull
 //                  buttonTitle:(nullable NSString *)buttonTitle
 //                 buttonAction:(nullable SEL)action;
 ```
-
-
 
 事实上你可以在任何可以使用C语言关键字const的地方使用_Nullable和_Nonnull
 当然 _Nullable和_Nonnull 一般用于指针类型，在一般情况下，有一个更好的方法去实现这种标记的功能
@@ -72,8 +71,9 @@ non-underscored方式比underscored方式有很明显的优势，但是即便如
 2.很多复杂的指针，譬如id *必须明确标注，例如要制定一个非空的指针可以被空对象引用，要这样写_Nullable id * _Nonnull
 3.特定类型 NSError ** 经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
+## 2、__kindof
 
-### 1._ _kindof
+
 
 iOS9新特性之_ _kindof
 * __kindof:一般用在方法返回值的前面修饰，表示返回值可以是当前类或者它子类，用在其他地方也同理。
