@@ -2,9 +2,9 @@
 
 > 在 Swift 中，我们会使用 ? 和 ! 去显式声明一个对象或者方法的参数是 optional 还是 non-optional ，而在 Objective-C 中则没有这一区分，这样就会带来一个问题：在 Swift 与Objective-C 混编时，Swift 编译器并不知道一个 Objective-C 对象或者一个方法的参数到底是 optional 还是 non-optional ，因此这种情况下编译器会隐式地都当成是 non-optional 来处理，这显然是不太好的。
 
-> 为了解决上在这个问题，苹果在xcode 6.3引入了一个Objective-C的新特性：`Nullability Annotations`, 核心就是两个新的类型修饰符:_ _nullable与_ _nonnull.其中_ _nullable表示对象可以是Null或者nil, 而_ _nonnull表示对象不对为空。 如果使用了对应的修饰符，但实际不遵循这一规则，编译器就会出现警告。为了避免与第三方库潜在的冲突，在xcode 7中apple将_ _nullable与_ _nonnull分别改成_Nullable与_Nonnull, 同时apple还支持没有双下划线的写法nullable与nonnull，于是就出现了三种写法混乱的局面。这三种写法本质上是互通，只是对应使用位置不同，场景不同。
+> 为了解决上在这个问题，苹果在xcode 6.3引入了一个Objective-C的新特性：`Nullability Annotations`, 核心就是两个新的类型修饰符:_ _nullable与_ _nonnull.其中_ _nullable表示对象可以是Null或者nil, 而_ _nonnull表示对象不对为空。 如果使用了对应的修饰符，但实际不遵循这一规则，编译器就会出现警告。为了避免与第三方库潜在的冲突，在xcode 7中apple将_ _nullable与_ _nonnull(在xcode中显示两个分离的下划线，复制文本会显示成一个比较长的下划线)分别改成_Nullable与_Nonnull, 同时apple还支持没有双下划线的写法nullable与nonnull，于是就出现了三种写法混乱的局面。这三种写法本质上是互通，只是对应使用位置不同，场景不同。
 
-对于_ _nullable与_ _nonnull、_Nullable与_Nonnull、nullable与nonnull三种写法，具体使用如下：
+对于`__nullable`与`__nonnull`、`_Nullable`与`_Nonnull`、`nullable`与`nonnull`这三种写法，具体使用示例如下：
 
 ### 1.1 声明属性修饰符
 
