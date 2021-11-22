@@ -1,3 +1,5 @@
+
+
 ## 1、nullable、nonnull
 
 > 在 Swift 中，我们会使用 ? 和 ! 去显式声明一个对象或者方法的参数是 optional 还是 non-optional ，而在 Objective-C 中则没有这一区分，这样就会带来一个问题：在 Swift 与Objective-C 混编时，Swift 编译器并不知道一个 Objective-C 对象或者一个方法的参数到底是 optional 还是 non-optional ，因此这种情况下编译器会隐式地都当成是 non-optional 来处理，这显然是不太好的。
@@ -16,10 +18,6 @@
 @property (nonnull, nonatomic, copy) NSString *string001;
 @property (nonatomic, copy) NSString * _Nonnull string002;
 @property (nonatomic, copy) NSString * __nonnull string003;
-
-//@property(nullable, nonatomic, strong, readonly) UIView *titleView;
-//@property(nullable, nonatomic, strong) UIView *emptyView;
-//@property(nonatomic, assign, readonly, getter = isEmptyViewShowing) BOOL emptyViewShowing;
 ```
 
 ### 1.2. 方法返回值修饰符
@@ -32,8 +30,6 @@
 - (nonnull NSString *)function001;
 - (NSString * _Nonnull)function002;
 - (NSString * __nonnull)function003;
-
-//- (nullable instancetype)initWithCoder:(NSCoder *)aDecoder NS_DESIGNATED_INITIALIZER;
 ```
 
 ### 1.3. 方法参数修饰符
@@ -103,11 +99,10 @@ NS_ASSUME_NONNULL_END
 * 对于非Nonnull Audited Regions中，对于属性、方法的参数、方法的返回值的修饰，使用`nullable` & `nonnull`; 对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用`_Nullable` & `_Nonnull`，`弃用__nullable & __nonnull`.
 
 注意：
-1. typedef类型不会被当做nonnull处理，即使在Nonnull Audited Regions内;
+*. typedef类型不会被当做nonnull处理，即使在Nonnull Audited Regions内;
 2. 很多复杂的指针，譬如id *必须明确标注，例如要制定一个非空的指针可以被空对象引用，要这样写_Nullable id * _Nonnull
 3. 特定类型NSError **经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
-参考链接：https://developer.apple.com/swift/blog/?id=25
 
 ## 2、__kindof
 
@@ -142,3 +137,6 @@ NS_ASSUME_NONNULL_END
 
 ```
 
+## 参考链接
+
+https://developer.apple.com/swift/blog/?id=25
