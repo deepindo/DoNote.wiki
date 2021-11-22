@@ -57,9 +57,23 @@
 - (void)methodWithLineError:(NSError * __nullable)error error2:(NSError * __nonnull )error2;
 ```
 
-### 1.5. Block的参数
+### 1.5. Block的返回值
 
-### 1.6. Block的返回值
+```Objective-C
+- (void)methodWithBlock:(nullable void(^)(void))block;  /// 注意nullable修饰的是方法的参数block可以为空
+- (void)methodWithBlock2:(void(^ _Nullable)(void))block;
+- (void)methodWithBlock3:(void(^ __nullable)(void))block;
+```
+
+### 1.6. Block的参数
+
+```Objective-C
+- (void)methodWithBlock4:(nullable id _Nonnull(^)(id _Nullable))block;
+- (void)methodWithBlock5:(id _Nonnull(^ _Nullable)(id _Nullable))block;
+- (void)methodWithBlock6:(id __nonnull(^ __nullable)(id __nullable))block;
+```
+
+> 注意上面方法methodWithBlock4中：nullable修饰的是方法的参数block可以为空， 而_Nonnull修饰的是block这个方法参数的返回值id不能为空；而方法methodWithBlock5与methodWithBlock6中nullable用的不同格式写在^后面，效果相同；
 
 ### 1.7. Nonnull Audited Regions
 
@@ -90,14 +104,15 @@ NS_ASSUME_NONNULL_END
 ### 1.8. 总结
 
 以上基本罗列了大部分的使用场景，总结如下使用规范：
-* 对于在Nonnull Audited Regions中(可以不用nonnull相关的了，当然非要用也不会报错)，属性、方法的参数、方法的返回值的修饰，使用nullable，对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用_Nullable，弃用__nullable；
-* 对于非Nonnull Audited Regions中，对于属性、方法的参数、方法的返回值的修饰，使用nullable & nonnull; 对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用_Nullable & _Nonnull，弃用__nullable & __nonnull.
+* 对于在Nonnull Audited Regions中(可以不用nonnull相关的了，当然非要用也不会报错)，属性、方法的参数、方法的返回值的修饰，使用`nullable`，对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用`_Nullable`，`弃用__nullable`；
+* 对于非Nonnull Audited Regions中，对于属性、方法的参数、方法的返回值的修饰，使用`nullable` & `nonnull`; 对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用`_Nullable` & `_Nonnull`，`弃用__nullable & __nonnull`.
 
 注意：
 1. typedef类型不会被当做nonnull处理，即使在Nonnull Audited Regions内;
 2. 很多复杂的指针，譬如id *必须明确标注，例如要制定一个非空的指针可以被空对象引用，要这样写_Nullable id * _Nonnull
 3. 特定类型NSError **经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
+参考链接：https://developer.apple.com/swift/blog/?id=25
 
 ## 2、__kindof
 
