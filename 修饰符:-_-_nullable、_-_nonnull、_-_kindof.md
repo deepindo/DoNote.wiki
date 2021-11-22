@@ -59,7 +59,30 @@
 
 ### 1.5. Block的参数、Block的返回值
 
+### 1.6. 
 
+### 1.7. Nonnull Audited Regions
+
+如果需要每个属性或每个方法都去指定 nonnull 和 nullable ，将是一件非常繁琐的事。苹果为了减轻我们的工作量，专门提供了两个宏： NS_ASSUME_NONNULL_BEGIN 和 NS_ASSUME_NONNULL_END 。在这两个宏之间的代码，所有简单指针对象都被假定为 nonnull ，因此我们只需要去指定那些 nullable 指针对象即可。如下代码所示：
+
+```Objective-C
+#import <UIKit/UIKit.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface DoTabBarC : UITabBarController
+
+@end
+
+NS_ASSUME_NONNULL_END
+```
+
+
+### 1.8. 总结
+
+以上基本罗列了大部分的使用场景，总结如下使用规范：
+* 对于属性、方法的参数、方法的返回值的修饰，使用nullable & nonnull;
+* 对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用_Nullable & _Nonnull，弃用__nullable & __nonnull.
 
 
 事实上你可以在任何可以使用C语言关键字const的地方使用_Nullable和_Nonnull
@@ -83,8 +106,6 @@ non-underscored方式比underscored方式有很明显的优势，但是即便如
 3.特定类型 NSError ** 经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
 ## 2、__kindof
-
-
 
 iOS9新特性之_ _kindof
 * __kindof:一般用在方法返回值的前面修饰，表示返回值可以是当前类或者它子类，用在其他地方也同理。
