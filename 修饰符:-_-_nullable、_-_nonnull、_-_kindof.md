@@ -41,11 +41,6 @@
 ```Objective-C
 - (void)addTitle:(nullable NSString *)title image:(NSString * _Nullable)img content:(NSString *__nullable)content;
 - (void)addNonTitle:(nonnull NSString *)title image:(NSString * _Nonnull)img content:(NSString *__nonnull)content;
-
-//- (void)showEmptyViewWithText:(nullable NSString *)text
-//                   detailText:(nullable NSString *)detailText
-//                  buttonTitle:(nullable NSString *)buttonTitle
-//                 buttonAction:(nullable SEL)action;
 ```
 
 ### 1.4. 双指针类型对象
@@ -53,8 +48,8 @@
 对于双指针的类型，就不能用nullable & nonnull来修饰了，只用用带下划线的_Nullable&_Nonnull 或者__nullable&__nonnull;
 
 ```Objective-C
-- (void)methodWithError:(NSError * _Nullable)error error2:(NSError * _Nonnull)error2;
-- (void)methodWithLineError:(NSError * __nullable)error error2:(NSError * __nonnull )error2;
+- (void)methodWithError:(NSError ** _Nullable)error error2:(NSError ** _Nonnull)error2;
+- (void)methodWithLineError:(NSError ** __nullable)error error2:(NSError ** __nonnull )error2;
 ```
 
 ### 1.5. Block的返回值
@@ -116,8 +111,34 @@ NS_ASSUME_NONNULL_END
 
 ## 2、__kindof
 
-iOS9新特性之_ _kindof
 * __kindof:一般用在方法返回值的前面修饰，表示返回值可以是当前类或者它子类，用在其他地方也同理。
 * __kindof书写格式: 放在类型前面,表示修饰这个类型(__kindof Person *),表示可以是Person类或者它的子类
 * 在定义初始化类方法返回值类型的时候，最早使用id作为返回值类型，后来使用instancetype，现在可以使用__kindof加类名
+
+```Objective-C
+
+NS_ASSUME_NONNULL_BEGIN
+@interface Person : NSObject
+
+/*
+  id表示返回值可以是任意类型,它的坏处: 
+  1. 不能在编译的时候检查真实类型
+  2. 返回值,没有提示
+*/
+//+ (id)person;
+
+// instancetype:会自动识别当前对象的类，但是和__kindof相比它没有提示
+//+ (instancetype)person;
+
+// __kindof Person *:表示可以是Person类或者它的子类,和instancetype相比,在调用的时候,很清楚的知道返回类型
++ (__kindof Person *)person;
+
+// 仅仅表示只能是Person类
++ (Person *)person1;
+
+@end
+
+NS_ASSUME_NONNULL_END
+
+```
 
