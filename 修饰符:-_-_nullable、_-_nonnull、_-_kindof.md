@@ -63,7 +63,7 @@
 
 ### 1.7. Nonnull Audited Regions
 
-若每个属性或方法都需要去指定nullable & nonnull, 将是一件非常繁琐的事. Apple为了减轻工作量，专门提供了一对宏：`NS_ASSUME_NONNULL_BEGIN`和`NS_ASSUME_NONNULL_END`， 在这对宏之间的代码，所有简单指针对象都被假定为`nonnull`，因此我们只需要去指定哪些指针对象为nullable即可，示例如下：
+non-underscored方式比underscored(强调)的方式有很明显的优势，若每个属性或方法都需要去指定nullable & nonnull, 将是一件非常繁琐的事. Apple为了减轻工作量，专门提供了一对宏：`NS_ASSUME_NONNULL_BEGIN`和`NS_ASSUME_NONNULL_END`，这个称之为Nonnull Audited Regions，在这对宏之间的代码，所有简单指针对象都被假定为`nonnull`，因此我们只需要去指定哪些指针对象为nullable即可，示例如下：
 
 ```Objective-C
 #import <UIKit/UIKit.h>
@@ -87,14 +87,11 @@ NS_ASSUME_NONNULL_END
 
 在上面的代码中，因为都处于`NS_ASSUME_NONNULL_BEGIN`和`NS_ASSUME_NONNULL_END`这对宏之间，所以string01、string02、string03默认都为nonnull，但因为了nullable不同格式的修饰，则最终为nullable. 剩下三个方法中的参数也是一样的性质。
 
-
-
 ### 1.8. 总结
 
 以上基本罗列了大部分的使用场景，总结如下使用规范：
 * 对于属性、方法的参数、方法的返回值的修饰，使用nullable & nonnull;
 * 对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用_Nullable & _Nonnull，弃用__nullable & __nonnull.
-
 
 事实上你可以在任何可以使用C语言关键字const的地方使用_Nullable和_Nonnull
 当然 _Nullable和_Nonnull 一般用于指针类型，在一般情况下，有一个更好的方法去实现这种标记的功能
@@ -106,8 +103,7 @@ NS_ASSUME_NONNULL_END
 在属性中，同样可以使用non-underscored形式将这样的关键字放到属性列表中
 
 
-non-underscored方式比underscored方式有很明显的优势，但是即便如此，你仍然需要将它们写在每一种类型中去
-为了更加高效的工作和代码的简洁，我们需要用到一种苹果称之为audited regions的方法
+
 
 
 安全起见，这种方式会有一些异常
