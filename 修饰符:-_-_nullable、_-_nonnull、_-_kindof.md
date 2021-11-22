@@ -63,7 +63,7 @@
 
 ### 1.7. Nonnull Audited Regions
 
-如果需要每个属性或每个方法都去指定 nonnull 和 nullable ，将是一件非常繁琐的事。苹果为了减轻我们的工作量，专门提供了两个宏： NS_ASSUME_NONNULL_BEGIN 和 NS_ASSUME_NONNULL_END 。在这两个宏之间的代码，所有简单指针对象都被假定为 nonnull ，因此我们只需要去指定那些 nullable 指针对象即可。如下代码所示：
+若每个属性或方法都需要去指定nullable & nonnull, 将是一件非常繁琐的事. Apple为了减轻工作量，专门提供了一对宏：`NS_ASSUME_NONNULL_BEGIN`和`NS_ASSUME_NONNULL_END`， 在这对宏之间的代码，所有简单指针对象都被假定为`nonnull`，因此我们只需要去指定哪些指针对象为nullable即可，示例如下：
 
 ```Objective-C
 #import <UIKit/UIKit.h>
@@ -72,10 +72,21 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface DoTabBarC : UITabBarController
 
+@property (nullable, nonatomic, copy) NSString *string01;
+@property (nonatomic, copy) NSString * _Nullable string02;
+@property (nonatomic, copy) NSString * __nullable string03;
+
+- (nullable NSString *)function01;
+- (NSString * _Nullable)function02;
+- (NSString * __nullable)function03;
+
 @end
 
 NS_ASSUME_NONNULL_END
 ```
+
+在上面的代码中，因为都处于`NS_ASSUME_NONNULL_BEGIN`和`NS_ASSUME_NONNULL_END`这对宏之间，所以string01、string02、string03默认都为nonnull，但因为了nullable不同格式的修饰，则最终为nullable. 剩下三个方法中的参数也是一样的性质。
+
 
 
 ### 1.8. 总结
