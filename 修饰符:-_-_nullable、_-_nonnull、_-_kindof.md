@@ -1,6 +1,6 @@
 
 
-## 1、nullable、nonnull
+## 一、nullable、nonnull
 
 > 在 Swift 中，我们会使用 ? 和 ! 去显式声明一个对象或者方法的参数是 optional 还是 non-optional ，而在 Objective-C 中则没有这一区分，这样就会带来一个问题：在 Swift 与Objective-C 混编时，Swift 编译器并不知道一个 Objective-C 对象或者一个方法的参数到底是 optional 还是 non-optional ，因此这种情况下编译器会隐式地都当成是 non-optional 来处理，这显然是不太好的。
 
@@ -104,7 +104,7 @@ NS_ASSUME_NONNULL_END
 3. 特定类型NSError **经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
 
-## 2、__kindof
+## 二、__kindof
 
 * __kindof:一般用在方法返回值的前面修饰，表示返回值可以是当前类或者它子类，用在其他地方也同理。
 * __kindof书写格式: 放在类型前面,表示修饰这个类型(__kindof Person *),表示可以是Person类或者它的子类
@@ -137,6 +137,6 @@ NS_ASSUME_NONNULL_END
 
 ```
 
-## 参考链接
+## 三、参考链接
 
 https://developer.apple.com/swift/blog/?id=25
