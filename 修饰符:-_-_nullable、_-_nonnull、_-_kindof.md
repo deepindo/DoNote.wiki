@@ -48,6 +48,20 @@
 //                 buttonAction:(nullable SEL)action;
 ```
 
+### 1.4. 双指针类型对象
+
+对于双指针的类型，就不能用nullable & nonnull来修饰了，只用用带下划线的_Nullable&_Nonnull 或者__nullable&__nonnull;
+
+```Objective-C
+- (void)methodWithError:(NSError * _Nullable * _Nullable)error error2:(NSError * _Nonnull * _Nonnull)error2;
+- (void)methodWithLineError:(NSError * __nullable * __nullable)error error2:(NSError * __nonnull * __nonnull)error2;
+```
+
+### 1.5. Block的参数、Block的返回值
+
+
+
+
 事实上你可以在任何可以使用C语言关键字const的地方使用_Nullable和_Nonnull
 当然 _Nullable和_Nonnull 一般用于指针类型，在一般情况下，有一个更好的方法去实现这种标记的功能
 。即在方法申明的时候可以使用non-underscored形式，nullable 和nonnull，直接写在类型前面(类型必须是一个对象或者block指针)。
