@@ -99,9 +99,9 @@ NS_ASSUME_NONNULL_END
 * 对于非Nonnull Audited Regions中，对于属性、方法的参数、方法的返回值的修饰，使用`nullable` & `nonnull`; 对于C函数的参数、Block的参数、Block的返回值的修饰，建议使用`_Nullable` & `_Nonnull`，`弃用__nullable & __nonnull`.
 
 注意：
-*. typedef类型不会被当做nonnull处理，即使在Nonnull Audited Regions内;
-2. 很多复杂的指针，譬如id *必须明确标注，例如要制定一个非空的指针可以被空对象引用，要这样写_Nullable id * _Nonnull
-3. 特定类型NSError **经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
+* typedef类型不会被当做nonnull处理，即使在Nonnull Audited Regions内;
+* 很多复杂的指针，譬如id *必须明确标注，例如要制定一个非空的指针可以被空对象引用，要这样写_Nullable id * _Nonnull
+* 特定类型NSError **经常通过方法的参数返回错误以致它总是被假定为一个可以被空指针引用的空指针
 
 
 ## 二、__kindof
