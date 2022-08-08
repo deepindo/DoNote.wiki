@@ -83,18 +83,18 @@ alloc是申请内存空间， init是指针指向，都是通过第一次alloc�
 
 (<span class="hljs-number">3</span>).申请大小的限制
 栈区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;栈是向低地址扩展的数据结构&#xff0c;是一块连续的内存的区域,能从栈获得的空间较小(<span class="hljs-number">2</span>M)。
-堆区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;堆是向高地址扩展的数据结构&#xff0c;是不连续的内存区域。这是由于系统是用链表来存储的空闲内存地址的&#xff0c;自然是不连续的&#xff0c;而链表的遍历方向是由低地址向高地址。堆的大小受限于计算机系统中有效的虚拟内存&#xff0c;空间比较大
+堆区&#xff08;<span class="hljs-built_in">heap</span>&#xff09;&#xff1a;堆是向高地址扩展的数据结构&#xff0c;是不连续的内存区域。这是由于系统是用链表来存储的空闲内存地址的&#xff0c;自然是不连续的&#xff0c;而链表的遍历方向是由低地址向高地址。堆的大小受限于计算机系统中有效的虚拟内存&#xff0c;空间比较大
 
 (<span class="hljs-number">4</span>).申请效率的比较
 栈区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;由系统自动分配&#xff0c;速度较快。但程序员是无法控制的。
-堆区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;是由alloc分配的内存&#xff0c;一般速度比较慢&#xff0c;而且容易产生内存碎片,不过用起来最方便.
+堆区&#xff08;<span class="hljs-built_in">heap</span>&#xff09;&#xff1a;是由alloc分配的内存&#xff0c;一般速度比较慢&#xff0c;而且容易产生内存碎片,不过用起来最方便.
 
 (<span class="hljs-number">5</span>).分配方式的比较
 栈区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;有<span class="hljs-number">2</span>种分配方式&#xff1a;静态分配和动态分配。静态分配是编译器完成的&#xff0c;比如局部变量的分配。动态分配由alloc函数进行分配&#xff0c;但是栈的动态分配和堆是不同的&#xff0c;他的动态分配是由编译器进行释放&#xff0c;无需我们手工实现。
-堆区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;堆都是动态分配的&#xff0c;没有静态分配的堆。
+堆区&#xff08;<span class="hljs-built_in">heap</span>&#xff09;&#xff1a;堆都是动态分配的&#xff0c;没有静态分配的堆。
 (<span class="hljs-number">6</span>).分配效率的比较
 栈区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;栈是操作系统提供的数据结构&#xff0c;计算机会在底层对栈提供支持&#xff1a;分配专门的寄存器存放栈的地址&#xff0c;压栈出栈都有专门的指令执行&#xff0c;这就决定了栈的效率比较高。
-堆区&#xff08;<span class="hljs-built_in">stack</span>&#xff09;&#xff1a;堆则是C/C&#43;&#43;函数库提供的&#xff0c;它的机制是很复杂的&#xff0c;例如为了分配一块内存&#xff0c;库函数会按照一定的算法&#xff08;具体的算法可以参考数据结构/操作系统&#xff09;在堆内存中搜索可用的足够大小的空间&#xff0c;如果没有足够大小的空间&#xff08;可能是由于内存碎片太多&#xff09;&#xff0c;就有可能调用系统功能去增加程序数据段的内存空间&#xff0c;这样就有机会分到足够大小的内存&#xff0c;然后进行返回。显然&#xff0c;堆的效率比栈要低得多。&#96;</code></pre> 
+堆区&#xff08;<span class="hljs-built_in">heap</span>&#xff09;&#xff1a;堆则是C/C&#43;&#43;函数库提供的&#xff0c;它的机制是很复杂的&#xff0c;例如为了分配一块内存&#xff0c;库函数会按照一定的算法&#xff08;具体的算法可以参考数据结构/操作系统&#xff09;在堆内存中搜索可用的足够大小的空间&#xff0c;如果没有足够大小的空间&#xff08;可能是由于内存碎片太多&#xff09;&#xff0c;就有可能调用系统功能去增加程序数据段的内存空间&#xff0c;这样就有机会分到足够大小的内存&#xff0c;然后进行返回。显然&#xff0c;堆的效率比栈要低得多。&#96;</code></pre> 
 
 
 
