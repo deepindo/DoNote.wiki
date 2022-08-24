@@ -95,20 +95,27 @@ iOS 5S以后的手机对应系统都是64位的，主要看64位的即可。
     NSLog(@"short字节数----%lu",sizeof(short));
     NSLog(@"int字节数----%lu",sizeof(int));
     NSLog(@"long字节数----%lu",sizeof(long));
-    NSLog(@"long long字节数----%lu",sizeof(long long));
     NSLog(@"float字节数----%lu",sizeof(float));
     NSLog(@"double字节数----%lu",sizeof(double));
+    
+    NSLog(@"short int字节数----%lu",sizeof(short int));
+    NSLog(@"long int字节数----%lu",sizeof(long int));
+    NSLog(@"long double字节数----%lu",sizeof(long double));
 ```
 
 ```
-2021-09-28 16:35:09.748654+0800 DoDemo[70475:578915] char字节数----1
-2021-09-28 16:35:09.748777+0800 DoDemo[70475:578915] bool字节数----1
-2021-09-28 16:35:09.748923+0800 DoDemo[70475:578915] short字节数----2
-2021-09-28 16:35:09.749124+0800 DoDemo[70475:578915] int字节数----4
-2021-09-28 16:35:09.749507+0800 DoDemo[70475:578915] long字节数----8
-2021-09-28 16:35:09.749709+0800 DoDemo[70475:578915] long long字节数----8
-2021-09-28 16:35:09.750040+0800 DoDemo[70475:578915] float字节数----4
-2021-09-28 16:35:09.750276+0800 DoDemo[70475:578915] double字节数----8
+2022-08-24 15:01:44.187758+0800 InterviewSample[48525:3037966] char字节数----1
+2022-08-24 15:01:44.191498+0800 InterviewSample[48525:3037966] bool字节数----1
+2022-08-24 15:01:44.192965+0800 InterviewSample[48525:3037966] short字节数----2
+2022-08-24 15:01:44.193364+0800 InterviewSample[48525:3037966] int字节数----4
+2022-08-24 15:01:44.193581+0800 InterviewSample[48525:3037966] long字节数----8
+2022-08-24 15:01:44.193858+0800 InterviewSample[48525:3037966] float字节数----4
+2022-08-24 15:01:44.194046+0800 InterviewSample[48525:3037966] double字节数----8
+2022-08-24 15:01:44.194212+0800 InterviewSample[48525:3037966] short int字节数----2
+2022-08-24 15:01:44.194453+0800 InterviewSample[48525:3037966] long int字节数----8
+2022-08-24 15:01:44.195106+0800 InterviewSample[48525:3037966] long double字节数----16
+
+
 ```
 
 
