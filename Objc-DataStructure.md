@@ -87,6 +87,7 @@ OC中Cocoa的数据类型是基于NSObject这个“万物之源”的，其实�
 | bool | 8byte | 8byte | 8byte | 
 | long | 4byte | 4byte | 8byte | 
 
+iOS 5S以后的手机对应系统都是64位的，主要看64位的即可。
 
 ```Objective-C
     NSLog(@"char字节数----%lu",sizeof(char));
