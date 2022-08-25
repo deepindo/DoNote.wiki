@@ -28,7 +28,7 @@ block本身不被self持有，并且不产生循环引用时block中可以使用
 
 ### 问题2：使用了weakSelf后，为什么又需要用到strongSelf？
 
-因为使用weakSelf之后，self的引用计数不会因为block持有而增加；所以，在block执行过程中self有可能释放变为nil，在这个情况下，再往下执行block有可能crash；因此，在block中对weakSelf实行强引用，来保证block执行完之前，weakSelf不会释放。
+因为使用weakSelf之后，self的引用计数不会因为block持有而增加；所以，在block执行过程中self有可能释放变为nil，在这个情况下，再往下执行block有可能crash；突然出现 self 被释放的尴尬情况。通常情况下，如果不这么做的话，还是很容易出现一些奇怪的逻辑，甚至闪退。如果没有 strongSelf 的那行代码，那么后面的每一行代码执行时，self 都可能被释放掉了，这样很可能造成逻辑异常。特别是当我们正在执行block中self那行代码的时候。如果这个 block 执行到一半时 self 释放，那么多半情况下会 Crash。因此，在block中对weakSelf实行强引用，来保证block执行完之前，weakSelf不会释放。
 
 
 ### 问题3：weak修饰的变量在引用计数为0时，会自动的设置成nil。
