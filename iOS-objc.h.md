@@ -338,6 +338,21 @@ struct objc_class : objc_object {
 
 };
 ```
+参考
+https://www.jianshu.com/p/cadf8152c777
+
+https://blog.csdn.net/IOSSHAN/article/details/106228177
+
+objc_class结构体的内容，结合class_rw_t、class_ro_t结构体，可以看出：Class里面有isa、superclass指针，方法列表、属性列表、协议列表以及成员变量列表以及其他信息。
+其中，方法列表包含了自己的方法列表以及分类的方法列表，且分类方法列表在原类方法列表前面。
+
+通过操作objc_class里面的bits与上一个定义好的数值，就可以找到class_rw_t里面的内容。这种做法我们在上一篇文章中已经讲解过，用到的是位运算操作，这里不再做叙述。
+
+其中：
+class_rw_t中的rw是read和write的意思，也就是class_rw_t里面的内容是可读可写的。
+class_ro_t中的ro是read和only read的意思，也就是class_ro_t里面的内容是只读的。
+
+
 
 接下来我们先来看`objc.h`有什么信息:
 ```Objective-C
@@ -467,6 +482,8 @@ typedef struct {
 ```
 
 ## 参考链接
+
+https://www.jianshu.com/p/df6629ec9a25
 
 https://www.jianshu.com/p/ead476cdb828
 https://www.jianshu.com/p/41735c66dccb
