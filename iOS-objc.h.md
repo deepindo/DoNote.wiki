@@ -72,6 +72,273 @@ objc目录结构如下:
 
 其中`message.h`、`NSObject.h`、`objc.h`、`runtime.h`等文件是最最常见的。
 
+在https://opensource.apple.com/source/objc4/objc4-723/runtime/runtime.h.auto.html中看到的关于objc_class结构体的定义
+```Objective-C
+struct objc_class {
+    Class _Nonnull isa  OBJC_ISA_AVAILABILITY;
+
+#if !__OBJC2__
+    Class _Nullable super_class                              OBJC2_UNAVAILABLE;
+    const char * _Nonnull name                               OBJC2_UNAVAILABLE;
+    long version                                             OBJC2_UNAVAILABLE;
+    long info                                                OBJC2_UNAVAILABLE;
+    long instance_size                                       OBJC2_UNAVAILABLE;
+    struct objc_ivar_list * _Nullable ivars                  OBJC2_UNAVAILABLE;
+    struct objc_method_list * _Nullable * _Nullable methodLists                    OBJC2_UNAVAILABLE;
+    struct objc_cache * _Nonnull cache                       OBJC2_UNAVAILABLE;
+    struct objc_protocol_list * _Nullable protocols          OBJC2_UNAVAILABLE;
+#endif
+
+} OBJC2_UNAVAILABLE;
+/* Use `Class` instead of `struct objc_class *` */
+```
+
+在https://opensource.apple.com/source/objc4/objc4-723/runtime/objc-runtime-new.h.auto.html中看到的关于objc_class结构体的定义
+```Objective-C
+struct objc_class : objc_object {
+    // Class ISA;
+    Class superclass;
+    cache_t cache;             // formerly cache pointer and vtable
+    class_data_bits_t bits;    // class_rw_t * plus custom rr/alloc flags
+
+    class_rw_t *data() { 
+        return bits.data();
+    }
+    void setData(class_rw_t *newData) {
+        bits.setData(newData);
+    }
+
+    void setInfo(uint32_t set) {
+        assert(isFuture()  ||  isRealized());
+        data()->setFlags(set);
+    }
+
+    void clearInfo(uint32_t clear) {
+        assert(isFuture()  ||  isRealized());
+        data()->clearFlags(clear);
+    }
+
+    // set and clear must not overlap
+    void changeInfo(uint32_t set, uint32_t clear) {
+        assert(isFuture()  ||  isRealized());
+        assert((set & clear) == 0);
+        data()->changeFlags(set, clear);
+    }
+
+    bool hasCustomRR() {
+        return ! bits.hasDefaultRR();
+    }
+    void setHasDefaultRR() {
+        assert(isInitializing());
+        bits.setHasDefaultRR();
+    }
+    void setHasCustomRR(bool inherited = false);
+    void printCustomRR(bool inherited);
+
+    bool hasCustomAWZ() {
+        return ! bits.hasDefaultAWZ();
+    }
+    void setHasDefaultAWZ() {
+        assert(isInitializing());
+        bits.setHasDefaultAWZ();
+    }
+    void setHasCustomAWZ(bool inherited = false);
+    void printCustomAWZ(bool inherited);
+
+    bool instancesRequireRawIsa() {
+        return bits.instancesRequireRawIsa();
+    }
+    void setInstancesRequireRawIsa(bool inherited = false);
+    void printInstancesRequireRawIsa(bool inherited);
+
+    bool canAllocNonpointer() {
+        assert(!isFuture());
+        return !instancesRequireRawIsa();
+    }
+    bool canAllocFast() {
+        assert(!isFuture());
+        return bits.canAllocFast();
+    }
+
+
+    bool hasCxxCtor() {
+        // addSubclass() propagates this flag from the superclass.
+        assert(isRealized());
+        return bits.hasCxxCtor();
+    }
+    void setHasCxxCtor() { 
+        bits.setHasCxxCtor();
+    }
+
+    bool hasCxxDtor() {
+        // addSubclass() propagates this flag from the superclass.
+        assert(isRealized());
+        return bits.hasCxxDtor();
+    }
+    void setHasCxxDtor() { 
+        bits.setHasCxxDtor();
+    }
+
+
+    bool isSwift() {
+        return bits.isSwift();
+    }
+
+
+    // Return YES if the class's ivars are managed by ARC, 
+    // or the class is MRC but has ARC-style weak ivars.
+    bool hasAutomaticIvars() {
+        return data()->ro->flags & (RO_IS_ARC | RO_HAS_WEAK_WITHOUT_ARC);
+    }
+
+    // Return YES if the class's ivars are managed by ARC.
+    bool isARC() {
+        return data()->ro->flags & RO_IS_ARC;
+    }
+
+
+#if SUPPORT_NONPOINTER_ISA
+    // Tracked in non-pointer isas; not tracked otherwise
+#else
+    bool instancesHaveAssociatedObjects() {
+        // this may be an unrealized future class in the CF-bridged case
+        assert(isFuture()  ||  isRealized());
+        return data()->flags & RW_INSTANCES_HAVE_ASSOCIATED_OBJECTS;
+    }
+
+    void setInstancesHaveAssociatedObjects() {
+        // this may be an unrealized future class in the CF-bridged case
+        assert(isFuture()  ||  isRealized());
+        setInfo(RW_INSTANCES_HAVE_ASSOCIATED_OBJECTS);
+    }
+#endif
+
+    bool shouldGrowCache() {
+        return true;
+    }
+
+    void setShouldGrowCache(bool) {
+        // fixme good or bad for memory use?
+    }
+
+    bool isInitializing() {
+        return getMeta()->data()->flags & RW_INITIALIZING;
+    }
+
+    void setInitializing() {
+        assert(!isMetaClass());
+        ISA()->setInfo(RW_INITIALIZING);
+    }
+
+    bool isInitialized() {
+        return getMeta()->data()->flags & RW_INITIALIZED;
+    }
+
+    void setInitialized();
+
+    bool isLoadable() {
+        assert(isRealized());
+        return true;  // any class registered for +load is definitely loadable
+    }
+
+    IMP getLoadMethod();
+
+    // Locking: To prevent concurrent realization, hold runtimeLock.
+    bool isRealized() {
+        return data()->flags & RW_REALIZED;
+    }
+
+    // Returns true if this is an unrealized future class.
+    // Locking: To prevent concurrent realization, hold runtimeLock.
+    bool isFuture() { 
+        return data()->flags & RW_FUTURE;
+    }
+
+    bool isMetaClass() {
+        assert(this);
+        assert(isRealized());
+        return data()->ro->flags & RO_META;
+    }
+
+    // NOT identical to this->ISA when this is a metaclass
+    Class getMeta() {
+        if (isMetaClass()) return (Class)this;
+        else return this->ISA();
+    }
+
+    bool isRootClass() {
+        return superclass == nil;
+    }
+    bool isRootMetaclass() {
+        return ISA() == (Class)this;
+    }
+
+    const char *mangledName() { 
+        // fixme can't assert locks here
+        assert(this);
+
+        if (isRealized()  ||  isFuture()) {
+            return data()->ro->name;
+        } else {
+            return ((const class_ro_t *)data())->name;
+        }
+    }
+    
+    const char *demangledName(bool realize = false);
+    const char *nameForLogging();
+
+    // May be unaligned depending on class's ivars.
+    uint32_t unalignedInstanceStart() {
+        assert(isRealized());
+        return data()->ro->instanceStart;
+    }
+
+    // Class's instance start rounded up to a pointer-size boundary.
+    // This is used for ARC layout bitmaps.
+    uint32_t alignedInstanceStart() {
+        return word_align(unalignedInstanceStart());
+    }
+
+    // May be unaligned depending on class's ivars.
+    uint32_t unalignedInstanceSize() {
+        assert(isRealized());
+        return data()->ro->instanceSize;
+    }
+
+    // Class's ivar size rounded up to a pointer-size boundary.
+    uint32_t alignedInstanceSize() {
+        return word_align(unalignedInstanceSize());
+    }
+
+    size_t instanceSize(size_t extraBytes) {
+        size_t size = alignedInstanceSize() + extraBytes;
+        // CF requires all objects be at least 16 bytes.
+        if (size < 16) size = 16;
+        return size;
+    }
+
+    void setInstanceSize(uint32_t newSize) {
+        assert(isRealized());
+        if (newSize != data()->ro->instanceSize) {
+            assert(data()->flags & RW_COPIED_RO);
+            *const_cast<uint32_t *>(&data()->ro->instanceSize) = newSize;
+        }
+        bits.setFastInstanceSize(newSize);
+    }
+
+    void chooseClassArrayIndex();
+
+    void setClassArrayIndex(unsigned Idx) {
+        bits.setClassArrayIndex(Idx);
+    }
+
+    unsigned classArrayIndex() {
+        return bits.classArrayIndex();
+    }
+
+};
+```
+
 接下来我们先来看`objc.h`有什么信息:
 ```Objective-C
 /// An opaque type that represents an Objective-C class.
