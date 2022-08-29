@@ -4,6 +4,9 @@ Objc Runtime使得C具有了面向对象能力，在程序运行时创建，检�
 ## Runtime函数
 Runtime系统是由一系列的函数和数据结构组成的公共接口动态共享库，在/usr/include/objc目录下可以看到头文件，可以用其中一些函数通过C语言实现Objective-C中一样的功能。苹果官方文档<https://developer.apple.com/library/mac/documentation/Cocoa/Reference/ObjCRuntimeRef/index.html> 里有详细的Runtime函数文档。
 
+## 参考链接
+https://blog.csdn.net/IOSSHAN/article/details/106228177
+
 # Class和Object基础数据结构
 ## Class
 objc/runtime.h中objc_class结构体的定义如下：
