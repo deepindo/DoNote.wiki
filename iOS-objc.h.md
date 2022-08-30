@@ -307,6 +307,71 @@ union isa_t
 };
 ```
 
+```C
+struct cache_t {
+    struct bucket_t *_buckets;
+    mask_t _mask;
+    mask_t _occupied;
+
+public:
+    struct bucket_t *buckets();
+    mask_t mask();
+    mask_t occupied();
+    void incrementOccupied();
+    void setBucketsAndMask(struct bucket_t *newBuckets, mask_t newMask);
+    void initializeToEmpty();
+
+    mask_t capacity();
+    bool isConstantEmptyCache();
+    bool canBeFreed();
+
+    static size_t bytesForCapacity(uint32_t cap);
+    static struct bucket_t * endMarker(struct bucket_t *b, uint32_t cap);
+
+    void expand();
+    void reallocate(mask_t oldCapacity, mask_t newCapacity);
+    struct bucket_t * find(cache_key_t key, id receiver);
+
+    static void bad_cache(id receiver, SEL sel, Class isa) __attribute__((noreturn));
+};
+```
+
+```c
+struct bucket_t {
+private:
+    cache_key_t _key;
+    IMP _imp;
+
+public:
+    inline cache_key_t key() const { return _key; }
+    inline IMP imp() const { return (IMP)_imp; }
+    inline void setKey(cache_key_t newKey) { _key = newKey; }
+    inline void setImp(IMP newImp) { _imp = newImp; }
+
+    void set(cache_key_t newKey, IMP newImp);
+};
+```
+
+```C
+struct category_t {
+    const char *name;
+    classref_t cls;
+    struct method_list_t *instanceMethods;
+    struct method_list_t *classMethods;
+    struct protocol_list_t *protocols;
+    struct property_list_t *instanceProperties;
+    // Fields below this point are not always present on disk.
+    struct property_list_t *_classProperties;
+
+    method_list_t *methodsForMeta(bool isMeta) {
+        if (isMeta) return classMethods;
+        else return instanceMethods;
+    }
+
+    property_list_t *propertiesForMeta(bool isMeta, struct header_info *hi);
+};
+```
+
 在https://opensource.apple.com/source/objc4/objc4-723/runtime/objc-runtime-new.h.auto.html中看到的关于objc_class结构体的定义
 ```C
 struct objc_class : objc_object {
